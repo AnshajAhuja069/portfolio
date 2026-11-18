@@ -8,8 +8,8 @@ export const profile = {
   name: "Anshaj Ahuja",
   firstName: "Anshaj",
   positioning: "Product Engineer & UX Engineer",
-  /** Current title, shown beside the positioning (hero intro, How I work). */
-  currentRole: "Chief Product Officer at Gamersberg",
+  /** Most recent title, shown beside the positioning (Open Graph card). */
+  currentRole: "Formerly Chief Product Officer at Gamersberg",
   /** The hero eyebrow cycles through these, in order. The first is the lead role. */
   roles: ["Product Engineer", "UX Engineer", "Product Designer"],
   location: "India",
@@ -34,7 +34,7 @@ export const profile = {
     /** Each entry is one deliberate line of the headline. */
     lines: ["Thoughtfully", "designed.", "Carefully", "built."],
     intro:
-      "I’m Anshaj, Chief Product Officer at Gamersberg. I turn product problems into clear requirements, design the experience and build the frontend in React, Next.js and React Native, working with engineering from first spec to release.",
+      "I’m Anshaj, most recently Chief Product Officer at Gamersberg. I turn product problems into clear requirements, design the experience and build the frontend in React, Next.js and React Native, working with engineering from first spec to release.",
     cue: "See 4 case studies",
   },
 
@@ -76,7 +76,7 @@ export const profile = {
     siteUrl: "https://portfolioanshaj.vercel.app",
     title: "Anshaj Ahuja · Product Engineer & UX Engineer",
     description:
-      "Chief Product Officer at Gamersberg. I turn product problems into requirements, design the experience and build web and mobile frontends in React, Next.js and React Native.",
+      "Most recently Chief Product Officer at Gamersberg. I turn product problems into requirements, design the experience and build web and mobile frontends in React, Next.js and React Native.",
   },
 };
 

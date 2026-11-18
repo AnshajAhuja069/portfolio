@@ -1,15 +1,15 @@
 /**
  * Resume content for the /resume journey page.
  *
- * Sources: anshaj_product.pdf and Anshaj_Ahuja_Amex_GRC_Resume.tex (14 Oct
- * 2026), the BCG resume (13 Oct 2026) and facts confirmed in chat:
- * community messaging was implemented by Anshaj; the Mar to Jul 2025 title is
- * "Product Designer & UI Engineer"; SQL, GCP and CI/CD are working knowledge
- * gained alongside the backend engineers. Tailored resumes may change
- * emphasis, never titles, dates or employers.
+ * Sources: anshaj_ahuja__.pdf (17 Nov 2026, now the downloadable PDF at
+ * public/resume/Anshaj_Ahuja.pdf), earlier resumes from Oct 2026 and facts
+ * confirmed in chat: community messaging was implemented by Anshaj; the Mar
+ * to Jul 2025 title is "UI Engineer"; the CPO role ended in Oct 2026; SQL,
+ * GCP and CI/CD are working knowledge gained alongside the backend engineers.
+ * Tailored resumes may change emphasis, never titles, dates or employers.
  *
- * Keep scripts/resume/resume.html (the downloadable PDF) in step with this
- * file; the page rebuilds itself from this data.
+ * Keep the downloadable PDF in step with this file; the page rebuilds itself
+ * from this data.
  */
 
 export type JourneyStop = {
@@ -31,7 +31,7 @@ export type JourneyStop = {
 export const resume = {
   heading: "The journey so far.",
   summary:
-    "Product and UX engineer, currently Chief Product Officer at Gamersberg. I translate business needs into requirements and technical documentation, design the experience, and build responsive web and mobile interfaces in React, Next.js, React Native and TypeScript. I rebuilt Gamersberg’s trading frontend, implemented its community messaging and designed its CMS dashboard, coordinating delivery with the backend team.",
+    "Product and UX engineer, most recently Chief Product Officer at Gamersberg (Jul 2025 to Oct 2026). I translate business needs into requirements and technical documentation, design the experience, and build responsive web and mobile interfaces in React, Next.js, React Native and TypeScript. I rebuilt Gamersberg’s trading frontend, implemented its community messaging and designed its CMS dashboard, coordinating delivery with the backend team.",
 
   journey: [
     {
@@ -75,7 +75,7 @@ export const resume = {
       year: "Mar ’25",
       period: "Mar 2025 to Jul 2025",
       kind: "work",
-      title: "Product Designer & UI Engineer",
+      title: "UI Engineer",
       org: "Gamersberg",
       place: "Remote",
       highlights: [
@@ -88,19 +88,18 @@ export const resume = {
     {
       id: "gb-cpo",
       year: "Jul ’25",
-      period: "Jul 2025 to present",
+      period: "Jul 2025 to Oct 2026",
       kind: "work",
       title: "Chief Product Officer",
       org: "Gamersberg",
       place: "Remote",
-      current: true,
       highlights: [
-        "Partner with leadership and engineering to scope platform capabilities, prioritise requirements and coordinate delivery across web and mobile.",
+        "Partnered with leadership and engineering to scope platform capabilities, prioritise requirements and coordinate delivery across web and mobile.",
         "Led product and UX direction as the product grew from trading into game communities, Rooms, content and rewards. Registered users grew from about 200K to 1.5M during my tenure, and the Android app passed 50K Google Play downloads.",
         "Implemented responsive community and messaging interfaces across web and React Native: channel navigation, replies, reactions, message actions, attachments and unread states.",
         "Helped plan the content management system, designed its dashboard and built reusable page templates and parts of its content logic to standardise how game content is published, specifying the backend APIs it required.",
-        "Document feature behaviour, edge cases, testing feedback and backend dependencies for messaging, profiles, badges, activity and rewards, including API endpoints and data needs for message search, content history and read-state sync.",
-        "Coordinate consistency and release readiness across Community Servers, Rooms, giveaways and rewards, tracking outstanding integration requirements.",
+        "Documented feature behaviour, edge cases, testing feedback and backend dependencies for messaging, profiles, badges, activity and rewards, including API endpoints and data needs for message search, content history and read-state sync.",
+        "Coordinated consistency and release readiness across Community Servers, Rooms, giveaways and rewards, tracking outstanding integration requirements.",
         "Ran Lighthouse and other performance audits on web interfaces and documented findings and recommendations for the engineering team.",
         "Created the Gamersberg logo and its mascot, Peak, around an iceberg and an infinity mask.",
       ],

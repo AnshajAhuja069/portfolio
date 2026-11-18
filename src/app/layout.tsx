@@ -52,8 +52,7 @@ const personJsonLd = {
   "@type": "Person",
   name: profile.name,
   url: profile.meta.siteUrl,
-  jobTitle: "Chief Product Officer",
-  worksFor: { "@type": "Organization", name: "Gamersberg" },
+  jobTitle: profile.positioning,
   description: profile.meta.description,
   sameAs: [profile.links.linkedin, profile.links.github],
 };

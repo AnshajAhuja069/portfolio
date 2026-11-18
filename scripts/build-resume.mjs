@@ -1,3 +1,6 @@
+// WARNING (17 Nov 2026): public/resume/Anshaj_Ahuja.pdf is now supplied directly
+// (anshaj_ahuja__.pdf). resume.html is out of date; running this overwrites
+// the new PDF with the old content. Update resume.html first.
 // Prints scripts/resume/resume.html to public/resume/Anshaj_Ahuja.pdf (the served file)
 // using an installed Chromium-based browser (Microsoft Edge by default).
 //   npm run resume
