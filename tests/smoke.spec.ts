@@ -178,13 +178,34 @@ test.describe("homepage motion sections", () => {
     await expect(anatomy.getByRole("link", { name: /Read the case study/ })).toHaveAttribute("href", "/work/community-servers");
   });
 
-  test("the scale band shows final numbers with their note", async ({ page }) => {
+  test("work cards stack as a sticky deck and every CTA stays reachable", async ({ page, isMobile }) => {
+    test.skip(isMobile, "the deck is a large-screen layout");
+    for (const [width, height] of [[1024, 768], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const cards = page.locator("[data-deck-card]");
+      await expect(cards).toHaveCount(4);
+      await expect(cards.first()).toHaveCSS("position", "sticky");
+      for (let i = 0; i < 4; i++) {
+        const bottom = await cards.nth(i).evaluate(async (c) => {
+          const top = parseFloat(getComputedStyle(c).top);
+          window.scrollTo({ top: c.getBoundingClientRect().top + window.scrollY - top + 4, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 600));
+          return c.querySelector("a[aria-label^='Read case study']")!.getBoundingClientRect().bottom;
+        });
+        expect(bottom, `card ${i + 1} at ${width}x${height}`).toBeLessThanOrEqual(height);
+      }
+    }
+  });
+
+    test("the scale band shows final numbers with their note", async ({ page }) => {
     await page.goto("/");
     const band = page.locator("[aria-labelledby='scale-title']");
     await band.scrollIntoViewIfNeeded();
     await expect(band).toContainText("1.5M+", { timeout: 4000 });
     await expect(band).toContainText("50K+");
     await expect(band).toContainText("Not the result of any single feature");
+    await expect(band.getByRole("heading", { level: 2 })).toHaveText("The platform we built kept growing.");
   });
 
   test("typing peak brings Peak in; Escape sends him away", async ({ page, isMobile }) => {
@@ -375,7 +396,7 @@ test.describe("dark theme", () => {
     await expect(hat).toHaveCSS("opacity", "0");
     await toggle.click();
     await expect(html).toHaveAttribute("data-theme", "dark");
-    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(17, 21, 29)");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 16, 24)");
     await expect(hat).toHaveCSS("opacity", "1");
     await page.reload();
     await expect(html).toHaveAttribute("data-theme", "dark");

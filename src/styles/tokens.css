@@ -84,19 +84,22 @@
    reads the tokens follows without its own dark rules. Set by ThemeToggle
    (and the no-flash script in layout.tsx) as <html data-theme="dark">.
 
-   Contrast on --paper (#11151d), computed:
-     ink    ≈ 15.2:1   ink-2 ≈ 7.4:1   accent-text ≈ 9.1:1 */
+   Contrast on --paper (#0b1018), computed:
+     ink ≈ 15.9:1   ink-2 ≈ 9.3:1   accent-text ≈ 11.2:1 */
 html[data-theme="dark"] {
+  /* Deep navy night (Dec 2026 refresh): cooler greys sit better with the
+     teal than the old warm ones. Contrast on --paper: ink 15.9:1,
+     ink-2 9.3:1, accent-text 11.2:1. */
   color-scheme: dark;
-  --paper: #11151d;
+  --paper: #0b1018;
   --paper-2: #4a4744;
-  --paper-3: #1b212c;
-  --ink: #ede8de;
-  --ink-2: #a8a39a;
-  --ink-3: #d9d3c7;
-  --accent-text: #45c9d1;
-  --line: rgb(237 232 222 / 0.14);
-  --line-on-dark: rgb(17 21 29 / 0.16);
+  --paper-3: #151c28;
+  --ink: #eceae4;
+  --ink-2: #aeb6c2;
+  --ink-3: #d9dde3;
+  --accent-text: #5ad8df;
+  --line: rgb(174 200 222 / 0.14);
+  --line-on-dark: rgb(11 16 24 / 0.16);
 }
 
 /* Sections that are already dark or teal by design (the work gallery, the
@@ -107,7 +110,7 @@ html[data-theme="dark"] [data-palette="fixed"] {
   --paper: #f5f2eb;
   --paper-2: #b9b4aa;
   --paper-3: #ebe6db;
-  --ink: #0a0d13;
+  --ink: #070a10;
   --ink-2: #4a4744;
   --ink-3: #242322;
   --accent-text: #0b7383;
@@ -168,8 +171,9 @@ html[data-theme="dark"] [data-palette="fixed"] {
 }
 
 html[data-theme="dark"] {
-  --panel: #1b212c;
-  --panel-2: #242b38;
-  --ink-soft: #8f8a82;
-  --line-strong: rgb(237 232 222 / 0.3);
+  /* ink-soft 6.5:1 on paper, 5.9:1 on panel; accent-text on panel 10.1:1. */
+  --panel: #141b27;
+  --panel-2: #1c2534;
+  --ink-soft: #8e98a6;
+  --line-strong: rgb(174 200 222 / 0.3);
 }

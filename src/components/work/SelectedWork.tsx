@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { profile } from "@/content/profile";
 import { exploreProjects, publishedProjects, type Project } from "@/content/projects";
 import { Cover } from "./Cover";
@@ -62,7 +63,7 @@ export function SelectedWork() {
           <DepthField crystals={GALLERY_CRYSTALS} contours={GALLERY_CONTOURS} />
           <ol className={`container ${s.list}`} role="list">
             {publishedProjects.map((project, i) => (
-              <li key={project.slug}>
+              <li key={project.slug} className={s.deckItem} data-deck-card style={{ "--i": i } as CSSProperties}>
                 <WorkFeature project={project} index={i} />
               </li>
             ))}
@@ -173,6 +174,7 @@ function WorkFeature({ project, index }: { project: Project; index: number }) {
         <div className={s.tilt} data-tilt>
           <Cover cover={project.cover} priority={index === 0} />
           <span className={s.band}>{project.band}</span>
+          <span className={s.sheen} aria-hidden="true" />
         </div>
       </Link>
 
@@ -218,6 +220,8 @@ function WorkFeature({ project, index }: { project: Project; index: number }) {
           <ArrowRight />
         </Link>
       </div>
+      {/* Dims the card as the next one stacks over it (deck mode). */}
+      <span className={s.shade} data-shade aria-hidden="true" />
     </article>
   );
 }

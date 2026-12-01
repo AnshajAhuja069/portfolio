@@ -7,7 +7,7 @@ type Theme = "light" | "dark";
 
 /** localStorage key; the no-flash script in layout.tsx reads the same one. */
 export const THEME_KEY = "theme";
-const THEME_COLOR: Record<Theme, string> = { light: "#f5f2eb", dark: "#11151d" };
+const THEME_COLOR: Record<Theme, string> = { light: "#f5f2eb", dark: "#0b1018" };
 const CONFETTI = ["#3fd0d6", "#f2677f", "#ffd166", "#f5f2eb", "#0e93a6"];
 
 const subscribe = (cb: () => void) => {

@@ -70,3 +70,9 @@ switch (view transition and confetti).
 ## Screens
 
 `docs/redesign/screens/` (production build, 1440×900 and 390×844 emulation).
+
+## Round 3 (stacked deck, dark refresh) — same day
+
+- Tests: 88 (one added: the sticky deck keeps every "Read case study" inside the viewport at 1024×768 and 1440×900). Lint, typecheck, build pass. Overflow sweep clean at all six widths.
+- Homepage Lighthouse after the change, quiet machine: **mobile 82 / 84 / 85** (TBT 203–263 ms, LCP 3.87–3.95 s), **desktop 100 / 100** (TBT 22 ms, CLS 0). Two earlier runs taken straight after the test suite scored 77 and 71; re-running on an idle machine showed that was load, not the change (the deck code only runs at ≥1000px).
+- Known: the guide's returning-visitor bubble (5 s) and first-visit welcome (16 s) sit bottom-right and can briefly cover a card's "Read case study" button, as they could before.

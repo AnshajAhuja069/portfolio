@@ -127,7 +127,7 @@ export const guide = {
     { target: "#project-community-servers", line: "Each one says what I owned, what the team built, the calls I made and what shipped." },
     {
       target: "#project-community-servers",
-      line: "Scale check: the platform grew from 200K to 1.5M+ registered users while I was there. Platform wide, not one feature.",
+      line: "Scale check: together we grew the platform from 200K to 1.5M+ registered users. Platform wide, not one feature.",
     },
     { target: "#anatomy-title", line: "And this is a real screen, taken apart layer by layer." },
     { target: "#approach-title", line: "How I work: scope it, design it, build it, then check it ships." },

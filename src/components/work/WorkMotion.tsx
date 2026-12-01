@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP, MQ } from "@/lib/gsap";
+import { gsap, useGSAP, MQ, ScrollTrigger } from "@/lib/gsap";
 import { lineReveal } from "@/lib/lineReveal";
 import { ArrowRight } from "@/components/ArrowRight";
 import s from "./SelectedWork.module.css";
@@ -136,6 +136,66 @@ export function WorkMotion({ children }: { children: ReactNode }) {
         });
       });
 
+      // 3D stacked deck (large, tall screens): each card holds (CSS sticky);
+      // as the next one slides over it, the covered card tilts back, shrinks
+      // a little and dims. Covers swing in from an angle as their card
+      // arrives. Transforms and opacity only; native scroll throughout.
+      mm.add("(min-width: 1000px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>("[data-deck-card]", el);
+        // Measure each card so tall ones stick with their bottom in view.
+        let raf = 0;
+        const measure = () => {
+          cards.forEach((c) => c.style.setProperty("--card-h", `${c.offsetHeight}px`));
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+        };
+        const ro = new ResizeObserver(measure);
+        cards.forEach((c) => ro.observe(c));
+        measure();
+        /** Where a card's sticky top ends up, in px from the viewport top. */
+        const stickTop = (c: HTMLElement) => parseFloat(getComputedStyle(c).top) || 0;
+        cards.forEach((card, i) => {
+          const article = card.querySelector<HTMLElement>("[data-feature]");
+          const shade = card.querySelector<HTMLElement>("[data-shade]");
+          const cover = card.querySelector<HTMLElement>("[data-tilt-host]");
+          const flip = i % 2 === 1;
+
+          if (cover) {
+            gsap.fromTo(
+              cover,
+              { rotateY: flip ? -16 : 16, rotateX: 10, z: -140, transformPerspective: 1600 },
+              {
+                rotateY: 0,
+                rotateX: 0,
+                z: 0,
+                ease: "power2.out",
+                scrollTrigger: { trigger: card, start: "top bottom", end: "top 25%", scrub: 0.6 },
+              },
+            );
+          }
+
+          const next = cards[i + 1];
+          if (!next || !article) return;
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: next,
+              start: "top bottom",
+              end: () => `top ${stickTop(next)}px`,
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+            },
+          });
+          tl.to(article, { scale: 0.9, rotateX: 9, y: -18, transformPerspective: 1800, duration: 1 }, 0);
+          if (shade) tl.to(shade, { opacity: 0.55, duration: 1 }, 0);
+        });
+        return () => {
+          ro.disconnect();
+          cancelAnimationFrame(raf);
+          cards.forEach((c) => c.style.removeProperty("--card-h"));
+        };
+      });
+
       // Hover tilt + cursor pill — fine pointers only.
       mm.add(`${MQ.desktop} and ${MQ.finePointer}`, () => {
         const cursor = el.querySelector<HTMLElement>("[data-cursor]");
@@ -157,6 +217,9 @@ export function WorkMotion({ children }: { children: ReactNode }) {
             const ny = (e.clientY - r.top) / r.height - 0.5;
             ry(nx * 5); // ±2.5°
             rx(-ny * 5);
+            // Sheen follows the pointer (CSS custom properties, no re-render).
+            tilt.style.setProperty("--sx", `${(nx + 0.5) * 100}%`);
+            tilt.style.setProperty("--sy", `${(ny + 0.5) * 100}%`);
             cx(e.clientX);
             cy(e.clientY);
           };

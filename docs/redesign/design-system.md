@@ -11,7 +11,7 @@ no guide) was built and rejected; it is not in the code.
 
 ## Tokens
 
-Base palette: `src/styles/tokens.css` (unchanged from the previous site):
+Base palette: `src/styles/tokens.css` (light theme unchanged from the previous site; dark theme refreshed to deep navy `#0b1018` with cooler greys and a teal hero glow):
 paper `#f5f2eb`, ink `#171717`, accent teal `#0e93a6`, accent-text `#0b7383`,
 accent-bright `#3fd0d6`; dark theme paper `#11151d`. Fonts: Archivo (display)
 and Inter (text) via `next/font`.
@@ -40,7 +40,7 @@ tables never stretch a phone layout (found by the overflow sweep).
 | Section | What it does | Motion |
 | --- | --- | --- |
 | Hero (restored) | "Thoughtfully designed. Carefully built.", roles cycle **Product Designer → UI/UX Designer → UX Engineer**, face mascot in the disc | Teal colour field grows from the mascot and inverts the headline (CSS-sticky stage, scrubbed) |
-| Selected work (restored) | Dark gallery, crossing tapes (now design-led words), 3D ice crystals, covers; each card now shows **Wider team** next to My contribution | Clip reveal, layered parallax, pointer tilt |
+| Selected work | Dark gallery, crossing tapes (design-led words), 3D ice crystals; each project on a lit panel with a teal edge-light; **Wider team** next to My contribution | **3D stacked deck** on large screens (cards stick, the covered one tilts back, shrinks and dims), covers swing in from an angle, clip reveal, parallax, pointer tilt with a light sheen. Phones keep the simpler flow. |
 | **A community, taken apart** (new) | The real Community Servers desktop screen split into its regions (rail, channels, conversation, members, tools, reply) with a numbered legend and a link to the case study | **3D exploded view**: tilts to isometric, then lifts each layer in turn; legend lights up in step |
 | **Scale, with context** (new) | 200K → 1.5M+ registered users, 50K+ Android downloads, with the qualification beside them | Count-up figures; a two-point line draws from Mar 2025 to Oct 2026 (no invented data in between) |
 | How I work (restored + 3D) | Product / Design / Engineering, tools line, latest roles, link to the resume | Cards **flip up in 3D** as they scroll in |

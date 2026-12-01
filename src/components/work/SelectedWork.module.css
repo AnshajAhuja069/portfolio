@@ -479,3 +479,94 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Premium panels + 3D stacked deck (Dec 2026) ----------
+   From 900px each project sits on its own lit panel. On large, tall
+   screens with motion allowed, the panels become a sticky deck: each
+   card holds, the next slides over it, and the covered one tilts back
+   and dims (WorkMotion drives the tilt; CSS only sets up the stage). */
+
+.deckItem {
+  position: relative;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: #05070b;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Light that follows the pointer across a cover (set by WorkMotion). */
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: radial-gradient(520px circle at var(--sx, 50%) var(--sy, 30%), rgb(255 255 255 / 0.18), transparent 45%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms var(--ease-out);
+}
+
+.coverLink:hover .sheen {
+  opacity: 1;
+}
+
+@media (min-width: 900px) {
+  .feature {
+    position: relative;
+    padding: clamp(24px, 2.6vw, 44px);
+    border-radius: 32px;
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgb(14 147 166 / 0.16), transparent 70%),
+      radial-gradient(60% 60% at 0% 100%, rgb(47 111 224 / 0.08), transparent 70%),
+      linear-gradient(160deg, color-mix(in srgb, var(--paper) 7%, var(--ink)), color-mix(in srgb, var(--paper) 3%, var(--ink)));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      inset 0 0 0 1px rgb(255 255 255 / 0.05),
+      0 40px 90px -40px rgb(0 0 0 / 0.9);
+    transform-origin: 50% 0%;
+  }
+
+  /* A thin teal edge-light along the top of each panel. */
+  .feature::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(63 208 214 / 0.7), transparent);
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 1000px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .list {
+    gap: 12svh;
+    perspective: 2000px;
+    perspective-origin: 50% 0%;
+  }
+
+  /* Sticks below the nav, stepped so earlier cards peek out above; a card
+     taller than the viewport scrolls until its bottom (and its CTA) is in
+     view, then sticks. --card-h is measured by WorkMotion. */
+  .deckItem {
+    position: sticky;
+    top: min(calc(var(--nav-h) + 16px + var(--i, 0) * 16px), calc(100vh - var(--card-h, 0px) - 24px));
+  }
+
+  .feature {
+    will-change: transform;
+  }
+
+  .coverLink {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}

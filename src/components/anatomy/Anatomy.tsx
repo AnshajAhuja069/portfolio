@@ -143,7 +143,7 @@ export function Anatomy() {
                 A community, taken apart.
               </h2>
               <p className={s.lead}>
-                The shipped Blox Fruits community, layer by layer. Discord-familiar where it should be, Gamersberg-native
+                The Blox Fruits community we shipped, layer by layer. Discord-familiar where it should be, Gamersberg-native
                 where it counts.
               </p>
             </header>

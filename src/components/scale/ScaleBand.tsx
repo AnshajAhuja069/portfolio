@@ -67,10 +67,10 @@ export function ScaleBand() {
         <div className={s.copy}>
           <p className={`eyebrow ${s.kicker}`}>Scale, with context</p>
           <h2 id="scale-title" className={`display ${s.title}`}>
-            The platform I designed for kept growing.
+            The platform we built kept growing.
           </h2>
           <p className={s.note} data-note>
-            Gamersberg platform-wide, during my tenure (Mar 2025 to Oct 2026). Not the result of any single feature, and
+            Gamersberg platform-wide, Mar 2025 to Oct 2026, across the whole team’s work. Not the result of any single feature, and
             not monthly active users.
           </p>
         </div>

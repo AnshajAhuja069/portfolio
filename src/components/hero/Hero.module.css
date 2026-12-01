@@ -39,6 +39,14 @@
   color: var(--ink);
 }
 
+/* Dark theme: a soft teal and blue glow behind the headline. */
+:global(html[data-theme="dark"]) .base {
+  background:
+    radial-gradient(900px 640px at 88% 8%, rgb(14 147 166 / 0.2), transparent 65%),
+    radial-gradient(720px 520px at -5% 100%, rgb(47 111 224 / 0.12), transparent 60%),
+    var(--paper);
+}
+
 .overlay {
   position: absolute;
   /* 1px bleed hides sub-pixel seams at the stage edges. */

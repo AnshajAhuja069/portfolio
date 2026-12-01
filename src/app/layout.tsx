@@ -64,7 +64,7 @@ export const viewport: Viewport = {
 
 /** Applies a saved dark theme before first paint, so there is no flash.
     Keep the key in sync with THEME_KEY in ThemeToggle.tsx. */
-const themeScript = `try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector("meta[name=theme-color]");if(m)m.content="#11151d"}}catch(e){}`;
+const themeScript = `try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector("meta[name=theme-color]");if(m)m.content="#0b1018"}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

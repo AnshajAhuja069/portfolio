@@ -47,7 +47,7 @@ export const profile = {
   work: {
     title: "Selected work",
     intro:
-      "Four projects from Gamersberg, each separating what I designed and built from what the wider team owned. The platform grew from about 200K to 1.5M+ registered users while I was there: platform-wide growth, not the result of any one feature.",
+      "Four projects from Gamersberg, each separating what I designed and built from what the wider team owned. Together, we grew the platform from about 200K to 1.5M+ registered users: platform-wide growth, not the result of any one feature.",
   },
 
   /** Platform context. Always shown with its qualification beside it. */
@@ -56,7 +56,7 @@ export const profile = {
       { value: 200, to: 1.5, label: "registered users", display: "200K → 1.5M+" },
       { value: 50, label: "Android downloads", display: "50K+" },
     ],
-    note: "Gamersberg platform-wide, during my tenure (Mar 2025 to Oct 2026). Not the result of any single feature, and not monthly active users.",
+    note: "Gamersberg platform-wide, Mar 2025 to Oct 2026, across the whole team’s work. Not the result of any single feature, and not monthly active users.",
   },
 
   contact: {
