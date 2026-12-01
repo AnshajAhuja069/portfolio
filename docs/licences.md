@@ -14,7 +14,7 @@
 ## Copied or adapted code
 
 None. No React Bits, Codrops or template code was copied. The reference
-sites were inspected visually only (see `reference-notes.md`); no template
+sites were inspected visually only (see `redesign/reference-notes.md`); no template
 source, imagery or identity was reused.
 
 ## Artwork

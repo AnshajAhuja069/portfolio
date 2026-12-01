@@ -114,3 +114,62 @@ html[data-theme="dark"] [data-palette="fixed"] {
   --line: rgb(23 23 23 / 0.14);
   --line-on-dark: rgb(245 242 235 / 0.16);
 }
+
+/* ---------- Case-study layer (Dec 2026) ----------
+   Extra tokens used by the case-study pages, mapped onto the palette above
+   so they follow it in both themes. Names avoid the ones above (whose
+   --paper-2 / --ink-3 mean something else).
+   Contrast: ink-soft on paper 5.1:1, on panel 4.7:1; accent-text on panel
+   4.6:1; on-accent (ink) on accent 4.9:1, on accent-bright 9.6:1. */
+:root {
+  --panel: #eeeae1;
+  --panel-2: #e3ddd0;
+  --ink-soft: #6b665e;
+  --line-strong: rgb(23 23 23 / 0.28);
+  --on-accent: #171717;
+  --highlight: #ffd166;
+  --plate-dark: #14131a;
+  --gb-cyan: #3fd0d6;
+
+  --p-community: #0e93a6;
+  --p-cms: #3d5afe;
+  --p-trading: #f2c14e;
+  --p-brand: #0a1b44;
+  --p-material: #b5643f;
+
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --t-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --t-xl: clamp(1.3125rem, 1.18rem + 0.6vw, 1.75rem);
+  --t-2xl: clamp(1.75rem, 1.42rem + 1.6vw, 2.75rem);
+  --t-3xl: clamp(2.125rem, 1.6rem + 2.6vw, 3.75rem);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --section: clamp(72px, 9vw, 144px);
+  --measure: 66ch;
+  --maxw-case: 1280px;
+  --radius-sm: 6px;
+
+  --ease-dock: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 600ms;
+}
+
+html[data-theme="dark"] {
+  --panel: #1b212c;
+  --panel-2: #242b38;
+  --ink-soft: #8f8a82;
+  --line-strong: rgb(237 232 222 / 0.3);
+}

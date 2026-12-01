@@ -19,8 +19,8 @@ const GALLERY_CONTOURS: ContourSpec[] = [
   { x: 0, y: 62, size: 560, rings: 10, seed: 4.1, labels: ["−20 m", "−60 m"], hideOnMobile: true },
 ];
 
-const TAPE_A = ["Product engineering", "UX engineering", "Requirements & specs", "Interaction design", "Design systems"];
-const TAPE_B = ["React", "Next.js", "React Native", "TypeScript", "Figma", "API integration", "Release readiness"];
+const TAPE_A = ["Product design", "UI/UX design", "Interaction design", "Design systems", "Information architecture"];
+const TAPE_B = ["Figma", "Prototyping", "User flows", "React", "Next.js", "React Native", "Design QA"];
 
 export function SelectedWork() {
   const count = publishedProjects.length;
@@ -125,7 +125,7 @@ function ExploreCard({ project, index }: { project: Project; index: number }) {
             <li key={d}>{d}</li>
           ))}
         </ul>
-        <Link href={href} className={s.cta} aria-label={`Explore: ${project.title}`} data-magnetic>
+        <Link href={href} className={s.cta} aria-label={`Explore the project: ${project.title}`} data-magnetic>
           Explore the project
           <ArrowRight />
         </Link>
@@ -193,6 +193,12 @@ function WorkFeature({ project, index }: { project: Project; index: number }) {
             <dt>My contribution</dt>
             <dd>{project.contribution}</dd>
           </div>
+          {project.caseStudy.implemented.team[0] && (
+            <div>
+              <dt>Wider team</dt>
+              <dd>{project.caseStudy.implemented.team[0]}</dd>
+            </div>
+          )}
           <div>
             <dt>Platform</dt>
             <dd>{project.platforms.join(" · ")}</dd>

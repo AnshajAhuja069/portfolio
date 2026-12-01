@@ -1,0 +1,143 @@
+/* Overlay that sits on top of a positioned image wrapper. */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --stagger: 260ms;
+}
+
+.box {
+  position: absolute;
+  border: 2px solid var(--accent-bright);
+  border-radius: 3px;
+}
+
+.quiet {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent-bright) 80%, white);
+}
+
+/* Corner handles, like a design tool's selection. */
+.h {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1.5px solid var(--accent-bright);
+}
+
+.h[data-c="tl"] {
+  top: -5px;
+  left: -5px;
+}
+.h[data-c="tr"] {
+  top: -5px;
+  right: -5px;
+}
+.h[data-c="bl"] {
+  bottom: -5px;
+  left: -5px;
+}
+.h[data-c="br"] {
+  bottom: -5px;
+  right: -5px;
+}
+
+.quiet .h {
+  display: none;
+}
+
+.pinDot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.25);
+}
+
+.box[data-pin="tr"] .pinDot {
+  top: -14px;
+  right: -14px;
+}
+.box[data-pin="tl"] .pinDot {
+  top: -14px;
+  left: -14px;
+}
+.box[data-pin="br"] .pinDot {
+  bottom: -14px;
+  right: -14px;
+}
+.box[data-pin="bl"] .pinDot {
+  bottom: -14px;
+  left: -14px;
+}
+
+.connector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.connector path {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Draw-in (once) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .box {
+    animation: boxIn 520ms var(--ease-out) both;
+    animation-delay: calc(var(--delay, 0ms) + 500ms + var(--i) * var(--stagger));
+  }
+
+  .pinDot {
+    animation: pinIn 420ms var(--ease-dock) both;
+    animation-delay: calc(var(--delay, 0ms) + 860ms + var(--i) * var(--stagger));
+  }
+
+  .connector {
+    animation: fadeIn 500ms ease both;
+    animation-delay: calc(var(--delay, 0ms) + 1300ms);
+  }
+}
+
+@keyframes boxIn {
+  from {
+    clip-path: inset(-18px 100% -18px -18px);
+  }
+  to {
+    clip-path: inset(-18px -18px -18px -18px);
+  }
+}
+
+@keyframes pinIn {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

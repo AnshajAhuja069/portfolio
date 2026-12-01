@@ -150,7 +150,7 @@ export function Hero() {
 
 function HeroLayer({ variant }: { variant: "base" | "overlay" }) {
   const isBase = variant === "base";
-  const { hero, roles, location, name } = profile;
+  const { hero, roles, locationShort: location, name } = profile;
   const Heading = isBase ? "h1" : "p";
 
   return (

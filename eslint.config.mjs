@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local, untracked working folders that are not part of the site.
+    "outputs/**",
+    "diwali-invitation/**",
+    "tmp/**",
+    "test-results/**",
   ]),
 ]);
 

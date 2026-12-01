@@ -12,6 +12,8 @@
  * - Backend work is never claimed.
  */
 
+import { communityServers } from "./community-servers";
+
 export type ItemStatus =
   | "built" // designed and implemented
   | "designed"
@@ -176,11 +178,10 @@ export type Project = {
   /** Short label for the cover band. */
   band: string;
   /**
-   * Impact at scale, shown once on the case study. Only broad, real numbers
-   * (users, downloads, platforms) from the resume; never feature counts.
-   * `unit` is the suffix drawn in the accent colour, e.g. "M" or "K+".
+   * The quick read at the top of a case study: four short labelled lines
+   * (problem, my part, what shipped, evidence or disclosure).
    */
-  impact?: { value: string; unit?: string; label: string; note: string }[];
+  glance?: { label: string; text: string }[];
   /** Link to the live product, shown as "See it live". */
   live?: { href: string; label: string };
   cover: Cover;
@@ -249,6 +250,24 @@ export const projects: Project[] = [
     short: "CMS dashboard",
     summary:
       "An internal dashboard where the team manages game pages, data collections, media, shop items, rooms and widgets, organised by game and traceable through audit logs.",
+    glance: [
+      {
+        label: "Problem",
+        text: "Pages, item data, media, shop items and room settings change often, for many games at once, and needed one place where every change can be traced.",
+      },
+      {
+        label: "My part",
+        text: "Planning with leadership, the dashboard’s design, the reusable page templates and parts of the content logic, and the backend API specs. The module front ends were a team build.",
+      },
+      {
+        label: "What shipped",
+        text: "One internal tool organised by game: pages, data collections, media, store, rooms and widgets, with moderation and audit logs. In use by the Gamersberg team.",
+      },
+      {
+        label: "Evidence",
+        text: "Real screens (work email masked) and day-to-day team use. No measured efficiency figures are claimed.",
+      },
+    ],
     company: "Gamersberg",
     workstream: "Content management system (internal tool)",
     contribution: "Planning, dashboard design and page templates; front end with the team; API specs",
@@ -397,20 +416,16 @@ export const projects: Project[] = [
     slug: "community-servers",
     order: 1,
     published: true,
-    title: "Making communities easier to use",
-    short: "Community servers",
-    impact: [
-      { value: "1.5", unit: "M", label: "Registered users", note: "Up from about 200K during my tenure." },
-      { value: "50", unit: "K+", label: "Google Play downloads", note: "On the Gamersberg Android app." },
-      { value: "3", label: "Platforms", note: "Web and Android today, with a Windows app on the Microsoft Store coming soon." },
-    ],
+    title: "Community Servers: game chat and game tools in one place",
+    short: "Community Servers",
+    glance: communityServers.glance,
     summary:
-      "Conversations, channels and game tools in one place, with replies that keep their context, message actions within thumb’s reach, and over 100 decorations that let players make their profile their own.",
+      "Players talked on Discord but switched to Gamersberg for its tools. I designed a Discord-familiar community space with those tools built in, and built its front end on web and React Native.",
     company: "Gamersberg",
     workstream: "Community servers & mobile messaging",
-    contribution: "Interaction design and front-end build, web and React Native",
-    disciplines: ["Interaction design", "Visual design", "Design systems", "Front-end"],
-    platforms: ["Web", "Mobile"],
+    contribution: "Interaction and visual design; front end on web and React Native",
+    disciplines: ["Product design", "Interaction design", "Visual design", "Front end"],
+    platforms: ["Web", "Android"],
     band: "Communities · Messaging · Shop",
     live: { href: "https://www.gamersberg.com/community/blox-fruits", label: "gamersberg.com/community/blox-fruits" },
     cover: {
@@ -585,7 +600,7 @@ export const projects: Project[] = [
           "More than 100 decoration items, the shop that presents them and the hover cards that display them across the community.",
           "Documenting the API endpoints and data needs for search, content history and read state, and agreeing them with engineering.",
         ],
-        team: ["The backend services behind communities, including search, content history and read state."],
+        team: ["Real-time chat and the backend services, including search, content history and read state."],
       },
       engineering: {
         stack: ["React", "Next.js", "React Native", "TypeScript", "REST APIs"],
@@ -629,6 +644,24 @@ export const projects: Project[] = [
     short: "Brand identity & Peak",
     summary:
       "An iceberg became a logo, and the logo became Peak. One silhouette and an infinity mask connect Gamersberg’s mark with a character built for play.",
+    glance: [
+      {
+        label: "The idea",
+        text: "Gamersberg as an iceberg: a clear surface with real depth beneath it, wearing an infinity sign shaped into a mask.",
+      },
+      {
+        label: "My part",
+        text: "The brand concept, the logo, and the Peak mascot with its character reference and poses; direction for app-store visuals.",
+      },
+      {
+        label: "What it became",
+        text: "A mark and a character that share one silhouette, palette and mask, posed for play, launches and small product moments.",
+      },
+      {
+        label: "Wider team",
+        text: "Applying the identity across the product, together with the Gamersberg team.",
+      },
+    ],
     company: "Gamersberg",
     workstream: "Brand identity, logo & mascot",
     contribution: "Brand concept, logo and mascot (Peak)",
@@ -799,6 +832,24 @@ export const projects: Project[] = [
     short: "Trading platform",
     summary:
       "A rebuilt trading interface that keeps offers, requests and item values in view, with patterns that carry from desktop browsing to mobile comparison.",
+    glance: [
+      {
+        label: "Problem",
+        text: "Players need to tell what someone offers from what they want, compare values and decide what to inspect, on any screen size.",
+      },
+      {
+        label: "My part",
+        text: "Redesign and front-end rebuild of the web trading interface, then adapting its flows into the mobile app’s first interface.",
+      },
+      {
+        label: "What shipped",
+        text: "Labelled offer and request groups with totals, trader trust signals beside each listing, a calculator, and the same structure on mobile.",
+      },
+      {
+        label: "Wider team",
+        text: "Backend and trading services, including the value data the interface presents.",
+      },
+    ],
     company: "Gamersberg",
     workstream: "Trading platform redesign & rebuild",
     contribution: "Redesign and front-end rebuild, patterns adapted for mobile",
@@ -955,6 +1006,24 @@ export const projects: Project[] = [
     short: "Material Stories",
     summary:
       "A digital exhibition of five whole-home material curations, built for a tiles brand’s visual designer brief: real products, three rooms per home, and a 4 × 8 ft showroom display concept.",
+    glance: [
+      {
+        label: "What it is",
+        text: "An independent concept made during a hiring process. It is not an official Material Depot site or a commissioned project.",
+      },
+      {
+        label: "My part",
+        text: "Everything: the concept, material curation, art direction, the Figma boards, the display concept, and the website’s design and build.",
+      },
+      {
+        label: "What shipped",
+        text: "A live website with five curated homes, a room explorer, material flat-lays and a material matrix, plus a 4 × 8 ft showroom display concept.",
+      },
+      {
+        label: "Disclosure",
+        text: "Interior images are concept imagery, labelled on the site. Product data was checked against the public catalogue on 20 Oct 2026.",
+      },
+    ],
     company: "Independent concept",
     workstream: "Material curation & digital exhibition",
     contribution: "Concept, curation, art direction, Figma boards and the full website build",

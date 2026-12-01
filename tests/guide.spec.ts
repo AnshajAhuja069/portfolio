@@ -54,20 +54,21 @@ test.describe("guide", () => {
     await expect(root(page)).toHaveAttribute("data-visible", "true");
     await avatar(page).click();
     const card = page.getByRole("dialog", { name: "The TL;DR" });
-    await expect(card).toContainText("1.5M");
+    await expect(card).toContainText("My part");
     await card.getByRole("button", { name: "Skip to key decisions" }).click();
-    await expect(page.locator("#decisions-title")).toBeInViewport();
+    // Community Servers calls its decisions section "Messaging decisions".
+    await expect(page.locator("#messaging-title")).toBeInViewport();
   });
 
   test("tour steps through and can be skipped", async ({ page }) => {
     await page.goto("/");
     await pastHero(page);
     await page.getByRole("button", { name: "Show me around" }).click();
-    await expect(page.getByText("1 / 6", { exact: true })).toBeVisible();
+    await expect(page.getByText("1 / 7", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Next" }).click();
-    await expect(page.getByText("2 / 6", { exact: true })).toBeVisible();
+    await expect(page.getByText("2 / 7", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Skip" }).click();
-    await expect(page.getByText(/\d \/ 6/)).toHaveCount(0);
+    await expect(page.getByText(/\d \/ 7/)).toHaveCount(0);
   });
 
   test("hide persists and the footer brings him back", async ({ page }) => {
@@ -113,19 +114,6 @@ test.describe("guide", () => {
     await expect(root(page)).toHaveAttribute("data-visible", "true");
     await page.locator("[data-contact-mascot]").scrollIntoViewIfNeeded();
     await expect(root(page)).toHaveAttribute("data-visible", "false");
-  });
-
-  test("never overlaps the See it live dock", async ({ page }) => {
-    await page.goto("/work/community-servers");
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight * 0.4));
-    const dock = page.locator("a[aria-hidden='false']", { hasText: "See it live" });
-    await expect(dock).toBeVisible();
-    await page.waitForTimeout(600);
-    const a = await avatar(page).boundingBox();
-    const d = await dock.boundingBox();
-    expect(a && d).toBeTruthy();
-    const overlap = a!.x < d!.x + d!.width && d!.x < a!.x + a!.width && a!.y < d!.y + d!.height && d!.y < a!.y + a!.height;
-    expect(overlap).toBe(false);
   });
 
   test("works with reduced motion", async ({ page }) => {

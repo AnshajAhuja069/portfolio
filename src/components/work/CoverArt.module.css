@@ -1,0 +1,172 @@
+.art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  background: var(--plate);
+  isolation: isolate;
+}
+
+/* Faint print grid on every plate. */
+.art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.feature {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 760px) {
+  .card {
+    aspect-ratio: 16 / 11;
+  }
+  .feature {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0e0d13;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.18),
+    0 24px 48px -24px rgb(0 0 0 / 0.55);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.bar {
+  display: flex;
+  gap: 5px;
+  flex: none;
+  padding: 7px 9px;
+  background: #1b1a22;
+}
+
+.bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.22);
+}
+
+.screen {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.back {
+  left: 7%;
+  top: 9%;
+  width: 84%;
+  height: 100%;
+}
+
+.front {
+  right: 5%;
+  bottom: 7%;
+  width: 52%;
+  height: 52%;
+}
+
+.phone {
+  position: absolute;
+  right: 6%;
+  bottom: -18%;
+  width: 25%;
+  aspect-ratio: 1080 / 2304;
+  padding: 3px;
+  border-radius: 14px;
+  background: #0d0c12;
+  box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.6);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 11px;
+}
+
+/* ---------- Identity ---------- */
+.identity {
+  background: radial-gradient(120% 90% at 30% 20%, #17307a 0%, var(--gb-navy) 55%, var(--gb-deep) 100%);
+}
+
+.waterline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  height: 1px;
+  background: rgb(216 236 255 / 0.35);
+}
+
+.logo {
+  position: absolute;
+  left: 12%;
+  top: 22%;
+  width: 30%;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.peak {
+  position: absolute;
+  right: 10%;
+  bottom: -6%;
+  width: 34%;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(216 236 255 / 0.18), 0 24px 48px -20px rgb(0 0 0 / 0.6);
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+/* Hover is driven by the parent card (see SelectedWork.module.css). */
+:global([data-card]:hover) .back,
+:global([data-card]:focus-within) .back {
+  transform: translateY(-6px);
+}
+
+:global([data-card]:hover) .phone,
+:global([data-card]:focus-within) .phone {
+  transform: translateY(-14px) rotate(-2deg);
+}
+
+:global([data-card]:hover) .front,
+:global([data-card]:focus-within) .front {
+  transform: translate(-6px, -10px);
+}
+
+:global([data-card]:hover) .peak,
+:global([data-card]:focus-within) .peak {
+  transform: translateY(-10px) rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .phone,
+  .peak,
+  .logo {
+    transition: none;
+  }
+}

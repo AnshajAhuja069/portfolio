@@ -1,0 +1,314 @@
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  padding: var(--s-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  --cycle: 6s;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.segment {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.segment button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink-2);
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease;
+}
+
+.segment button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pause {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: center;
+}
+
+.art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+.svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  overflow: visible;
+}
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.modeLabel {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-left: 1.4em;
+}
+
+.steps li::marker {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-soft);
+}
+
+.steps b {
+  margin-right: 4px;
+}
+
+@media (min-width: 760px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+}
+
+/* ---------- Drawing ---------- */
+.track {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  stroke-dasharray: 4 7;
+}
+
+.dot {
+  fill: var(--accent);
+  stroke: var(--panel);
+  stroke-width: 3;
+}
+
+.orbit {
+  transform-box: view-box;
+  transform-origin: 160px 150px;
+}
+
+.station rect {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.stationLabel {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+.stationSub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-anchor: middle;
+  fill: var(--ink-soft);
+}
+
+.center {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--accent-text);
+}
+
+.server {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.rail {
+  fill: var(--panel-2);
+}
+
+.railIcon {
+  fill: var(--accent);
+}
+
+.railIconQuiet {
+  fill: var(--line-strong);
+}
+
+.group {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  fill: var(--ink-soft);
+}
+
+.groupHot {
+  fill: var(--accent-text);
+  font-weight: 700;
+}
+
+.line {
+  fill: var(--line-strong);
+}
+
+.product {
+  fill: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  stroke: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.productActive {
+  fill: var(--panel-2);
+}
+
+.productText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--ink);
+}
+
+.divider {
+  stroke: var(--line);
+}
+
+.bubble {
+  fill: var(--panel-2);
+}
+
+.bubbleMine {
+  fill: color-mix(in srgb, var(--accent) 30%, var(--paper));
+}
+
+.composer {
+  fill: none;
+  stroke: var(--line-strong);
+}
+
+.hop {
+  transform-box: view-box;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .orbit {
+    animation: orbit var(--cycle) linear infinite;
+    animation-play-state: paused;
+  }
+
+  .station rect {
+    animation: ping var(--cycle) ease-out infinite;
+    animation-delay: calc(var(--i) * var(--cycle) / 3);
+    animation-play-state: paused;
+  }
+
+  .hop {
+    animation: hop 3.2s var(--ease-out) infinite;
+    animation-play-state: paused;
+  }
+
+  .steps li {
+    animation: rise 420ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+
+  .wrap[data-running] .orbit,
+  .wrap[data-running] .station rect,
+  .wrap[data-running] .hop {
+    animation-play-state: running;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ping {
+  0%,
+  6% {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  22%,
+  100% {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+}
+
+@keyframes hop {
+  0%,
+  35% {
+    transform: translateY(92px);
+  }
+  50%,
+  85% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(92px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
+  }
+}

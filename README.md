@@ -1,12 +1,13 @@
 # Anshaj Ahuja — portfolio
 
-Personal portfolio for Product Designer / UX Engineer roles.
+Personal portfolio for Product Designer and UI/UX Designer roles, with UX engineering as a supporting strength.
 Next.js 16 (App Router) · React 19 · TypeScript · CSS Modules · GSAP.
 
-Homepage: **Hero → Selected work → Let's connect.** Each project has its own
-statically prerendered case study at `/work/<slug>`: communities & messaging,
-the Gamersberg brand identity (logo + Peak, with a scroll-driven iceberg
-story), and the trading platform rebuild. `/resume` is a scroll-driven
+Homepage: **Hero → Selected work → A community, taken apart (3D exploded
+view) → Scale, with context → How I work → Let's connect.** Each project has
+its own statically prerendered case study at `/work/<slug>` (glance box,
+on-page navigation, zoomable annotated screens, ownership, outcome);
+Community Servers has its own 10-section long-form page. `/resume` is a scroll-driven
 journey map built from `src/content/resume.ts`, with buttons to view or
 download the actual PDF. Accent colour: teal (`--accent`).
 
@@ -37,12 +38,18 @@ The tests and the resume script drive the **installed Microsoft Edge**
 `PW_CHANNEL=chrome` / `RESUME_BROWSER_CHANNEL=chrome` to use Chrome instead,
 or run `npx playwright install chromium` and remove the `channel` option.
 
+Design notes, content sources and pending confirmations: [`docs/redesign/`](docs/redesign/).
+
 ## Where to change things
 
 | What | Where |
 |---|---|
 | Name, email, links, hero/work/contact copy, resume link | `src/content/profile.ts` |
 | Projects, case-study text, statuses, covers, figures | `src/content/projects.ts` |
+| Community Servers long-form content | `src/content/community-servers.ts` |
+| What the guide says (one question per section) | `src/content/guide.ts` |
+| Exploded view regions and legend | `src/components/anatomy/Anatomy.tsx` |
+| Easter eggs | `src/components/easter/EasterEggs.tsx` |
 | Colours, type scale, spacing, motion tokens | `src/styles/tokens.css` |
 | Fonts | `src/app/layout.tsx` (`next/font/google`) |
 | Favicon / app icon | `src/app/icon.svg` (mascot face) + `src/app/apple-icon.png` |
@@ -79,7 +86,13 @@ src/components/work/     gallery, covers (mock + identity), work motion
 src/components/mocks/    illustrative interface screens
 src/components/mascot/   layered SVG mascot + behaviour
 src/components/contact/  contact ending, copy-email
-src/components/case-study/ template, figures, reply demo, page motion
+src/components/case-study/ template, Community Servers page, shots + zoom,
+                         loop diagram, reply demo
+src/components/annotate/ selection boxes and pins drawn over screenshots
+src/components/anatomy/  homepage 3D exploded view
+src/components/scale/    homepage count-up band
+src/components/easter/   easter eggs (Konami code, "peak", console note)
+src/components/guide/    corner guide (Mini Anshaj) and talking mascots
 src/components/brand/    iceberg art + scroll story (brand case study)
 src/content/             profile, projects, resume (all editable content)
 src/components/resume/   /resume journey map
@@ -87,7 +100,7 @@ src/components/decor/    depth field: 3D ice crystals + contour lines
 src/lib/gsap.ts          GSAP plugin registration + shared media queries
 scripts/                 resume PDF build
 tests/                   Playwright smoke tests
-docs/                    content status, motion spec, assets, licences, verification
+docs/                    redesign notes (docs/redesign), assets, licences
 references/              private, git-ignored, never imported
 ```
 
@@ -100,5 +113,4 @@ references/              private, git-ignored, never imported
   reveals and mascot motion; all content is visible by default in CSS.
 - No analytics, cookies, CMS or backend. Contact is `mailto:` plus a
   copy-to-clipboard button.
-- Not deployed. No domain, canonical URL or social-preview image is set;
-  add `metadataBase` in `src/app/layout.tsx` once there is a domain.
+- Deploys with the Vercel CLI from a clean export; pushing to GitHub does not deploy.

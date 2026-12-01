@@ -5,6 +5,8 @@
   --d-line: rgb(255 255 255 / 0.08);
   --d-text: #eeebe4;
   --d-muted: #a9a59e; /* ≈ 7:1 on --d-bg */
+  --d-accent: #8fa6ff; /* Gamersberg-like blue; dark text on it */
+  --d-on-accent: #0e0d13;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,7 +17,7 @@
 .hint {
   max-width: 34ch;
   text-align: center;
-  font-size: var(--step--1);
+  font-size: var(--t-sm);
   color: var(--ink-2);
 }
 
@@ -49,7 +51,7 @@
 
 .reset {
   margin-left: auto;
-  min-height: 32px;
+  min-height: 40px;
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
@@ -86,8 +88,8 @@
 }
 
 .rowActive {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: color-mix(in srgb, var(--d-accent) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--d-accent);
 }
 
 .swipeIcon {
@@ -100,8 +102,9 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--d-accent);
+  color: var(--d-on-accent);
+  transition: opacity 200ms ease, transform 200ms ease;
   font-weight: 700;
   opacity: 0;
 }
@@ -115,6 +118,8 @@
   border-radius: 14px;
   background: var(--d-bg);
   cursor: grab;
+  transition: transform 260ms var(--ease-out);
+  will-change: transform;
 }
 
 .rowActive .bubble {
@@ -158,7 +163,7 @@
 .replyBtn {
   flex: none;
   align-self: center;
-  min-height: 32px;
+  min-height: 40px;
   padding: 0 10px;
   border: 1px solid var(--d-line);
   border-radius: 999px;
@@ -190,13 +195,14 @@
   border-radius: 12px;
   background: var(--d-surface);
   font-size: 0.8125rem;
+  transform-origin: bottom center;
 }
 
 .replyAccent {
   align-self: stretch;
   width: 3px;
   border-radius: 99px;
-  background: var(--accent);
+  background: var(--d-accent);
 }
 
 .replyText {
@@ -219,8 +225,8 @@
 
 .cancel {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border: 0;
   border-radius: 50%;
   background: var(--d-surface-2);
@@ -253,7 +259,7 @@
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--d-accent);
   outline-offset: 1px;
 }
 
@@ -265,8 +271,8 @@
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--d-accent);
+  color: var(--d-on-accent);
   cursor: pointer;
 }
 
@@ -282,6 +288,48 @@
 }
 
 .phone :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--d-accent);
   outline-offset: 2px;
+}
+
+.tag {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--d-line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+}
+
+.swipeIcon[data-armed="true"] {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--d-accent) 35%, transparent);
+}
+
+.hint kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .replyBar {
+    animation: dock 380ms var(--ease-dock) both;
+  }
+}
+
+@keyframes dock {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

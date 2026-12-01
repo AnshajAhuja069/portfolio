@@ -31,15 +31,26 @@ export function Approach() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const undo = lineReveal(gsap.utils.toArray<HTMLElement>("[data-split]", el));
-        // One trigger per card: on phones they stack, so each reveals as it arrives.
-        gsap.utils.toArray<HTMLElement>("[data-pillar]", el).forEach((pillar) =>
-          gsap.from(pillar, {
-            y: 32,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: pillar, start: "top 88%", once: true },
-          }),
+        // 3D: each card stands up from the floor as it scrolls in, like a
+        // row of tiles being flipped. Scrubbed, so it follows the scroll.
+        const wide = window.matchMedia("(min-width: 900px)").matches;
+        gsap.utils.toArray<HTMLElement>("[data-pillar]", el).forEach((pillar, i) =>
+          gsap.fromTo(
+            pillar,
+            { rotateX: -72, y: 60, z: -80, opacity: 0, transformOrigin: "50% 100%" },
+            {
+              rotateX: 0,
+              y: 0,
+              z: 0,
+              opacity: 1,
+              ease: "power2.out",
+              // Side by side on desktop (staggered); stacked on phones, where each
+              // card should be upright well before it reaches the middle.
+              scrollTrigger: wide
+                ? { trigger: pillar, start: `top ${96 - i * 4}%`, end: `top ${62 - i * 4}%`, scrub: 0.6 }
+                : { trigger: pillar, start: "top 100%", end: "top 76%", scrub: 0.4 },
+            },
+          ),
         );
         return undo;
       });

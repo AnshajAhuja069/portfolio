@@ -1,15 +1,15 @@
 /**
- * Resume content for the /resume journey page.
+ * Resume content for the /resume journey page and the homepage roles.
  *
- * Sources: anshaj_ahuja__.pdf (17 Nov 2026, now the downloadable PDF at
- * public/resume/Anshaj_Ahuja.pdf), earlier resumes from Oct 2026 and facts
- * confirmed in chat: community messaging was implemented by Anshaj; the Mar
- * to Jul 2025 title is "UI Engineer"; the CPO role ended in Oct 2026; SQL,
+ * Sources (Dec 2026): the UI/UX-focused resume (anshaj_ahuja.pdf, now the
+ * public download at public/resume/Anshaj_Ahuja.pdf) and the product-focused
+ * resume (anshaj_ahuja__.pdf), plus facts confirmed earlier: the Mar to Jul
+ * 2025 title is "UI Engineer"; the CPO role ran Jul 2025 to Oct 2026; SQL,
  * GCP and CI/CD are working knowledge gained alongside the backend engineers.
- * Tailored resumes may change emphasis, never titles, dates or employers.
+ * Both PDFs show "Chief Product Officer, Mar 2025 to Oct 2026, promoted from
+ * UI Engineer (Mar to Jul 2025)": the header spans the whole employment.
  *
- * Keep the downloadable PDF in step with this file; the page rebuilds itself
- * from this data.
+ * Keep the downloadable PDF in step with this file.
  */
 
 export type JourneyStop = {
@@ -31,7 +31,7 @@ export type JourneyStop = {
 export const resume = {
   heading: "The journey so far.",
   summary:
-    "Product and UX engineer, most recently Chief Product Officer at Gamersberg (Jul 2025 to Oct 2026). I translate business needs into requirements and technical documentation, design the experience, and build responsive web and mobile interfaces in React, Next.js, React Native and TypeScript. I rebuilt Gamersberg’s trading frontend, implemented its community messaging and designed its CMS dashboard, coordinating delivery with the backend team.",
+    "Product and UI/UX designer, most recently Chief Product Officer at Gamersberg (promoted from UI Engineer). I work across user flows, information architecture, interaction and visual design, and design systems, and I build the front end in React, Next.js and React Native with engineering.",
 
   journey: [
     {
@@ -42,7 +42,7 @@ export const resume = {
       title: "Bachelor of Computer Applications (BCA)",
       org: "Christ University",
       place: "Bengaluru",
-      highlights: [],
+      highlights: ["CGPA 8.54/10."],
       tags: ["Computer applications"],
     },
     {
@@ -53,8 +53,10 @@ export const resume = {
       title: "UI/UX Graphic Designer Intern",
       org: "Jai Kisan",
       place: "Bengaluru",
-      highlights: ["Created interface mockups and visual assets for fintech products while keeping the brand consistent."],
-      tags: ["Interface mockups", "Visual assets", "Fintech"],
+      highlights: [
+        "Created fintech UI mockups and visual assets with consistent typography, colour and composition, following the brand guidelines.",
+      ],
+      tags: ["Fintech UI", "Visual assets", "Brand guidelines"],
     },
     {
       id: "benepik",
@@ -65,10 +67,10 @@ export const resume = {
       org: "Benepik Technologies",
       place: "Gurugram",
       highlights: [
-        "Analysed enterprise workflows and redesigned legacy screens with clearer information hierarchy, navigation and standardised components, working with developers on implementation.",
-        "Designed and specified the interaction states for a Hero FinCorp employee rewards experience.",
+        "Redesigned legacy enterprise interfaces with clearer task flows, navigation, visual hierarchy, responsive layouts and shared components, and refined implementation details with developers.",
+        "Designed the Hero FinCorp festive spin-wheel rewards experience, with brand-aligned visuals and clear interaction and feedback states.",
       ],
-      tags: ["Enterprise workflows", "Standardised components", "Interaction design"],
+      tags: ["Enterprise UX", "Task flows", "Interaction states"],
     },
     {
       id: "gb-ui",
@@ -79,11 +81,11 @@ export const resume = {
       org: "Gamersberg",
       place: "Remote",
       highlights: [
-        "Rebuilt the trading platform’s legacy frontend around reusable components and responsive layouts for offers, requests and item comparison.",
-        "Adapted web layouts and interaction patterns into the mobile app’s first interface.",
+        "Redesigned dense trading screens into scannable offers, requests, values and trust signals, and rebuilt the web interface around reusable React and Next.js components.",
+        "Carried the same hierarchy into the calculator and adapted the flows into the mobile app’s first interface.",
       ],
-      tags: ["Trading rebuild", "Reusable components", "Mobile app"],
-      links: [{ label: "Trading rebuild", href: "/work/trading-platform" }],
+      tags: ["Trading UX", "Reusable components", "Mobile app"],
+      links: [{ label: "Trading platform", href: "/work/trading-platform" }],
     },
     {
       id: "gb-cpo",
@@ -94,66 +96,49 @@ export const resume = {
       org: "Gamersberg",
       place: "Remote",
       highlights: [
-        "Partnered with leadership and engineering to scope platform capabilities, prioritise requirements and coordinate delivery across web and mobile.",
-        "Led product and UX direction as the product grew from trading into game communities, Rooms, content and rewards. Registered users grew from about 200K to 1.5M during my tenure, and the Android app passed 50K Google Play downloads.",
-        "Implemented responsive community and messaging interfaces across web and React Native: channel navigation, replies, reactions, message actions, attachments and unread states.",
-        "Helped plan the content management system, designed its dashboard and built reusable page templates and parts of its content logic to standardise how game content is published, specifying the backend APIs it required.",
-        "Documented feature behaviour, edge cases, testing feedback and backend dependencies for messaging, profiles, badges, activity and rewards, including API endpoints and data needs for message search, content history and read-state sync.",
-        "Coordinated consistency and release readiness across Community Servers, Rooms, giveaways and rewards, tracking outstanding integration requirements.",
-        "Ran Lighthouse and other performance audits on web interfaces and documented findings and recommendations for the engineering team.",
-        "Created the Gamersberg logo and its mascot, Peak, around an iceberg and an infinity mask.",
+        "Owned UX direction and feature scoping across community, trading, identity and rewards with leadership and engineering, translating requirements into user flows, detailed UI designs and implementation specifications.",
+        "Built a design system of reusable components, design tokens and standards, unifying typography, navigation and interaction states across game hubs, communities, profiles and CMS screens.",
+        "Community Servers: reorganised server and channel hierarchies and designed contextual replies, unread states and gesture-driven message actions; built the front end on web and React Native.",
+        "Designed an identity layer of more than 100 decoration items, shop previews and member hover cards, keeping equipped items consistent across the shop and the community.",
+        "CMS: planned the scope with leadership, structured the dashboard around games first, co-built the front end and specified the module APIs.",
+        "Created Gamersberg’s iceberg-led identity: the logo and the Peak mascot, with its character poses and direction for app-store visuals.",
+        "Partnered with engineering on feasibility, edge cases and design QA, and ran Lighthouse and performance audits with written findings. During my tenure the platform grew from about 200K to 1.5M+ registered users and the Android app passed 50K downloads (platform-wide, not one feature).",
       ],
-      tags: ["Product strategy", "Requirements & specs", "Frontend delivery", "CMS", "Release readiness"],
+      tags: ["UX direction", "Design systems", "Interaction design", "Front end", "Brand"],
       links: [
-        { label: "Communities", href: "/work/community-servers" },
+        { label: "Community Servers", href: "/work/community-servers" },
         { label: "CMS", href: "/work/cms-dashboard" },
         { label: "Brand identity", href: "/work/brand-identity" },
       ],
     },
   ] satisfies JourneyStop[],
 
-  /** Verified skills only; no levels or percentages. `note` qualifies a group. */
+  /** Skills from the UI/UX resume, condensed. Not a per-project checklist. */
   skills: [
     {
-      group: "Product & delivery",
-      items: [
-        "Requirements analysis",
-        "Technical documentation",
-        "API requirement specs",
-        "Prioritisation",
-        "Cross-functional coordination",
-        "Testing & release readiness",
-        "Process standardisation",
-      ],
+      group: "Interaction & UI",
+      items: ["Interaction design", "Wireframing", "High-fidelity UI", "Visual hierarchy", "Micro-interactions", "Gesture interactions", "Data-dense UI"],
     },
     {
-      group: "Engineering",
-      items: [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "JavaScript",
-        "React Native",
-        "Expo",
-        "HTML & CSS",
-        "Tailwind CSS",
-        "REST API integration",
-        "Lighthouse audits",
-        "Git & GitHub",
-      ],
+      group: "Product & UX",
+      items: ["Product thinking", "Feature scoping", "Requirements", "User and task flows", "Information architecture", "Heuristic evaluation", "Usability reviews"],
     },
     {
-      group: "Design",
-      items: ["Figma", "User flows", "Interaction design", "Design systems", "Responsive design", "Prototyping"],
+      group: "Design systems",
+      items: ["Component libraries", "Design tokens", "Style guides", "Brand guidelines", "Accessibility (WCAG)"],
     },
     {
-      group: "Data & cloud",
-      note: "Working knowledge, alongside backend engineers",
-      items: ["SQL", "PostgreSQL", "GCP deployments", "CI/CD"],
+      group: "Tools",
+      items: ["Figma (Variants, Variables, Dev Mode)", "Prototyping", "FigJam", "Photoshop", "Illustrator", "AI-assisted prototyping"],
     },
     {
-      group: "Also used",
-      items: ["Jotai", "shadcn/ui", "Framer Motion", "Claude", "Codex"],
+      group: "Front end & handoff",
+      items: ["React", "Next.js", "React Native", "TypeScript", "HTML & CSS", "Tailwind CSS", "Design handoff", "Design QA"],
+    },
+    {
+      group: "Working knowledge",
+      note: "Alongside the backend engineers",
+      items: ["SQL / PostgreSQL", "GCP deployments", "CI/CD"],
     },
   ] as { group: string; note?: string; items: string[] }[],
 };

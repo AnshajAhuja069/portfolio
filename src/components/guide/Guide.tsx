@@ -247,13 +247,14 @@ export function Guide() {
       targets.push(["#work-title", "work", sec.work]);
       publishedProjects.forEach((p) => targets.push([`#project-${p.slug}`, `project-${p.slug}`, sec.project[p.slug]]));
       targets.push(["#explore-title", "explore", sec.explore]);
+      targets.push(["#anatomy-title", "anatomy", sec.anatomy]);
       targets.push(["#approach-title", "approach", sec.approach]);
     } else if (isCase && slug) {
-      targets.push(["#impact-title", "impact", sec.impact]);
-      targets.push(["#decisions-title", "decisions", sec.decisions]);
-      targets.push(["#gallery-title", "gallery", sec.gallery[slug] ?? sec.gallery.default]);
-      targets.push(["#engineering-title", "engineering", sec.engineering]);
-      targets.push(["#outcome-title", "outcome", sec.outcome]);
+      // One question per case-study section (see content/guide.ts).
+      targets.push(["#glance-title", "glance", sec.glance]);
+      Object.entries(sec.caseSections).forEach(([id, line]) =>
+        targets.push(["#" + id + "-title", id, sec.caseOverrides[slug]?.[id] ?? line]),
+      );
     }
     const byEl = new Map<Element, [string, string | undefined]>();
     targets.forEach(([sel, key, text]) => {

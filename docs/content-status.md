@@ -1,3 +1,5 @@
+> **Superseded (Dec 2026 redesign).** Kept as history. Current notes live in `docs/redesign/`.
+
 # Content status
 
 Private authoring record — **not** published on the site.

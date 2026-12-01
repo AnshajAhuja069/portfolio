@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Resume",
   alternates: { canonical: "/resume" },
   description:
-    "Anshaj Ahuja’s journey from Christ University to Chief Product Officer at Gamersberg: product, UX and frontend engineering, with the full resume as a PDF.",
+    "Anshaj Ahuja’s resume: product and UI/UX designer, most recently Chief Product Officer at Gamersberg (promoted from UI Engineer), with the one-page PDF to view or download.",
 };
 
 export default function Resume() {

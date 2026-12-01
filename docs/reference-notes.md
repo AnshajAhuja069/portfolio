@@ -1,3 +1,5 @@
+> **Superseded (Dec 2026 redesign).** Kept as history. Current notes live in `docs/redesign/`.
+
 # Reference notes
 
 Internal authoring note. Not published.

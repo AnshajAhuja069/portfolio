@@ -1,5 +1,22 @@
 # Asset manifest
 
+## Dec 2026 redesign changes
+
+| Asset | Location | Origin |
+|---|---|---|
+| Join card, desktop | `public/images/work/community-servers/join-desktop.webp` (1280×800) | Extracted unchanged from the Community Servers deck, WebP q90 |
+| Join card, mobile | `public/images/work/community-servers/join-mobile.webp` (390×844) | Same |
+| Desktop reply reference | `public/images/work/community-servers/reply-desktop.webp` (760×116) | Same, cropped to the reply line |
+| Resume PDF | `public/resume/Anshaj_Ahuja.pdf` | The supplied UI/UX resume, copied unchanged |
+| Fonts | Archivo + Inter via `next/font/google` (unchanged); case-study labels use the system mono stack | SIL OFL 1.1 |
+
+The mascot, guide, homepage covers and mock screens listed below are still in
+use. `src/components/work/CoverArt.tsx` builds the brand cover on its case
+study; the homepage exploded view reuses `desktop.webp`; the Easter egg
+reuses `peak-peek.webp`.
+
+## Earlier notes (history)
+
 What the site uses, where it comes from, and what should replace it.
 
 ## In use

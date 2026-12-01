@@ -1,0 +1,154 @@
+/* Teal band: paper display type (≥ 32px, 3.3:1) and ink small text (4.9:1). */
+.band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 10vw, 140px);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* A slow light sweep across the band. */
+.band::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10%;
+  background: radial-gradient(40% 60% at 20% 50%, rgb(255 255 255 / 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .band::before {
+    animation: sweep 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(55%);
+  }
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.kicker {
+  color: var(--ink);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.25rem);
+  color: var(--paper);
+}
+
+.note {
+  max-width: 46ch;
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.figures {
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+}
+
+.figure {
+  display: grid;
+  gap: 6px;
+  padding-top: var(--s-4);
+  border-top: 2px solid rgb(23 23 23 / 0.6);
+}
+
+.label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.12em;
+  font-size: clamp(3rem, 1.6rem + 6vw, 7rem);
+  line-height: 0.9;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.from {
+  opacity: 0.85;
+}
+
+.arrow {
+  margin-inline: 0.1em;
+  font-size: 0.6em;
+  color: var(--ink);
+}
+
+.unit {
+  color: var(--ink);
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.base {
+  stroke: rgb(23 23 23 / 0.3);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.line {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.start {
+  fill: var(--ink);
+}
+
+.end {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.axis {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  fill: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-7) var(--s-8);
+    align-items: end;
+  }
+
+  .chart {
+    grid-column: 1 / -1;
+  }
+}

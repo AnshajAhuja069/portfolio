@@ -24,7 +24,7 @@ export function GuideCard({ pathname, onClose, onTour, onHide, onJump }: Props) 
   const slug = pathname.startsWith("/work/") ? pathname.split("/")[2] : null;
   const project = slug ? getProject(slug) : undefined;
   const next = project?.next ? getProject(project.next) : undefined;
-  const stat = project?.impact?.[0];
+  const part = project?.glance?.find((g) => g.label === "My part");
 
   // Non-modal dialog: focus moves in so keyboard users land on the actions.
   useEffect(() => {
@@ -39,18 +39,14 @@ export function GuideCard({ pathname, onClose, onTour, onHide, onJump }: Props) 
     body = (
       <>
         <p className={s.cardIntro}>{project.summary}</p>
-        {stat && (
-          <p className={s.cardStat}>
-            <span className="display">
-              {stat.value}
-              {stat.unit}
-            </span>{" "}
-            {stat.label.toLowerCase()}
+        {part && (
+          <p className={s.cardIntro}>
+            <b>My part:</b> {part.text}
           </p>
         )}
         <ul className={s.cardList} role="list">
           <li>
-            <button type="button" onClick={() => onJump("#decisions-title")}>
+            <button type="button" onClick={() => onJump("#decisions-title, #messaging-title")}>
               {c.decisions}
               <ArrowRight />
             </button>

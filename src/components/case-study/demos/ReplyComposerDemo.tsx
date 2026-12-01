@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
-import { gsap } from "@/lib/gsap";
 import s from "./ReplyComposerDemo.module.css";
 
 /**
- * Portfolio re-creation of two messaging behaviours: swipe-to-reply and a
- * reply state that stays attached to the composer. Not production code.
- * Fictional sample conversation.
+ * Portfolio recreation of two messaging behaviours from Community Servers:
+ * swipe-to-reply and a reply that stays docked to the composer. Not
+ * production code and not connected to anything; the conversation is
+ * fictional. Every gesture has a tap and keyboard alternative.
  */
 
 type Message = {
@@ -19,17 +19,19 @@ type Message = {
 };
 
 const INITIAL: Message[] = [
-  { id: 1, name: "Mira", color: "#7c9cff", text: "Anyone up for a run tonight?" },
-  { id: 2, name: "Kabir", color: "#f2c14e", text: "Queue opens at nine. I’m in." },
-  { id: 3, name: "Theo", color: "#5ad19a", text: "Same, bringing the new build." },
+  { id: 1, name: "Mira", color: "#8fa6ff", text: "Anyone trading a Dough fruit tonight?" },
+  { id: 2, name: "Kabir", color: "#f2c14e", text: "I have one. What are you offering?" },
+  { id: 3, name: "Theo", color: "#5ad19a", text: "Check its value in stock first." },
+  { id: 4, name: "Ana", color: "#ff8a6a", text: "Queue opens at nine, by the way." },
 ];
 
+/** A deliberate horizontal drag: past this distance it counts as a reply. */
 const SWIPE_TRIGGER = 56;
 const SWIPE_MAX = 84;
 
 export function ReplyComposerDemo() {
   const [messages, setMessages] = useState<Message[]>(INITIAL);
-  const [replyTo, setReplyTo] = useState<Message | null>(INITIAL[1]);
+  const [replyTo, setReplyTo] = useState<Message | null>(null);
   const [draft, setDraft] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
@@ -56,7 +58,7 @@ export function ReplyComposerDemo() {
       {
         id: idRef.current,
         name: "You",
-        color: "#0e93a6",
+        color: "#ff6a48",
         text,
         replyTo: replyTo ? { name: replyTo.name, text: replyTo.text } : undefined,
       },
@@ -67,21 +69,23 @@ export function ReplyComposerDemo() {
 
   const reset = () => {
     setMessages(INITIAL);
-    setReplyTo(INITIAL[1]);
+    setReplyTo(null);
     setDraft("");
   };
 
   return (
     <div className={s.demo}>
       <p className={s.hint} id="demo-hint">
-        Swipe a message to the right, or tap <strong>Reply</strong>, then send.
+        Swipe a message to the right, or press its <strong>Reply</strong> button. Then type and send. <kbd>Esc</kbd>{" "}
+        cancels the reply.
       </p>
       <div className={s.phone}>
         <div className={s.header}>
           <span className={s.hash} aria-hidden="true">
             #
           </span>
-          general
+          trading
+          <span className={s.tag}>Recreation</span>
           <button type="button" className={s.reset} onClick={reset}>
             Reset
           </button>
@@ -95,7 +99,7 @@ export function ReplyComposerDemo() {
 
         <form className={s.composer} onSubmit={send}>
           {replyTo && (
-            <div className={s.replyBar}>
+            <div className={s.replyBar} key={replyTo.id}>
               <span className={s.replyAccent} aria-hidden="true" />
               <span className={s.replyText}>
                 Replying to <b>{replyTo.name}</b>
@@ -104,7 +108,10 @@ export function ReplyComposerDemo() {
               <button
                 type="button"
                 className={s.cancel}
-                onClick={() => setReplyTo(null)}
+                onClick={() => {
+                  setReplyTo(null);
+                  inputRef.current?.focus({ preventScroll: true });
+                }}
                 aria-label={`Cancel reply to ${replyTo.name}`}
               >
                 ×
@@ -113,7 +120,7 @@ export function ReplyComposerDemo() {
           )}
           <div className={s.inputRow}>
             <label htmlFor="demo-input" className="sr-only">
-              Message #general
+              Message #trading (demo)
             </label>
             <input
               ref={inputRef}
@@ -127,7 +134,7 @@ export function ReplyComposerDemo() {
                   setReplyTo(null);
                 }
               }}
-              placeholder="Message #general"
+              placeholder="Message #trading"
               autoComplete="off"
               enterKeyHint="send"
               maxLength={140}
@@ -140,7 +147,7 @@ export function ReplyComposerDemo() {
           </div>
         </form>
         <p className="sr-only" aria-live="polite">
-          {replyTo ? `Replying to ${replyTo.name}.` : ""}
+          {replyTo ? `Replying to ${replyTo.name}: ${replyTo.text}` : ""}
         </p>
       </div>
     </div>
@@ -160,14 +167,17 @@ function SwipeRow({
   const icon = useRef<HTMLSpanElement>(null);
   const drag = useRef<{ x: number; y: number; active: boolean } | null>(null);
 
-  const setOffset = (x: number) => {
-    gsap.set(bubble.current, { x });
-    gsap.set(icon.current, { opacity: Math.min(x / SWIPE_TRIGGER, 1), scale: 0.6 + 0.4 * Math.min(x / SWIPE_TRIGGER, 1) });
-  };
-
-  const release = () => {
-    gsap.to(bubble.current, { x: 0, duration: 0.25, ease: "power3.out" });
-    gsap.to(icon.current, { opacity: 0, scale: 0.6, duration: 0.2 });
+  const setOffset = (x: number, animate = false) => {
+    const b = bubble.current;
+    const i = icon.current;
+    if (!b || !i) return;
+    const t = Math.min(x / SWIPE_TRIGGER, 1);
+    b.style.transition = animate ? "" : "none";
+    i.style.transition = animate ? "" : "none";
+    b.style.transform = x ? `translateX(${x}px)` : "";
+    i.style.opacity = String(t);
+    i.style.transform = `scale(${0.6 + 0.4 * t})`;
+    i.dataset.armed = x >= SWIPE_TRIGGER ? "true" : "";
   };
 
   const onPointerDown = (e: PointerEvent<HTMLLIElement>) => {
@@ -201,7 +211,7 @@ function SwipeRow({
     drag.current = null;
     if (!d?.active) return;
     if (e.clientX - d.x >= SWIPE_TRIGGER) onReply(message);
-    release();
+    setOffset(0, true);
   };
 
   return (

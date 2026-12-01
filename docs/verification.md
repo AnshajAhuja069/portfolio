@@ -1,3 +1,5 @@
+> **Superseded (Dec 2026 redesign).** Kept as history. Current notes live in `docs/redesign/`.
+
 # Verification report
 
 Last run 29 Sep 2026 (round 3: heading clipping fix, `/resume` journey map,

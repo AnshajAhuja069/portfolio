@@ -23,7 +23,7 @@
 }
 
 .eyebrow {
-  color: var(--accent-bright);
+  color: var(--gb-cyan);
 }
 
 .title {
@@ -61,8 +61,8 @@
 }
 
 .kicker {
-  color: var(--accent-bright);
-  font-size: var(--step--1);
+  color: var(--gb-cyan);
+  font-size: var(--t-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -70,14 +70,14 @@
 
 .stepTitle {
   font-family: var(--font-display);
-  font-size: var(--step-3);
+  font-size: var(--t-2xl);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1;
 }
 
 .body {
-  font-size: var(--step-1);
+  font-size: var(--t-lg);
   line-height: 1.45;
   color: #d6e4fb;
   text-wrap: pretty;
@@ -129,7 +129,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent-bright);
+  background: var(--gb-cyan);
   box-shadow: 0 0 0 4px rgb(63 208 214 / 0.25);
 }
 

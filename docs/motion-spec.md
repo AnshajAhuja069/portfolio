@@ -1,3 +1,5 @@
+> **Superseded (Dec 2026 redesign).** Kept as history. Current notes live in `docs/redesign/`.
+
 # Motion specification
 
 Written before implementation; values are starting points and get tuned by

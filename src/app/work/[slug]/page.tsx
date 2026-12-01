@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { allCaseStudies, getProject, getProjectIndex } from "@/content/projects";
 import { CaseStudy } from "@/components/case-study/CaseStudy";
+import { CommunityServersCase } from "@/components/case-study/CommunityServersCase";
 
 // Only the published case studies exist; anything else is a 404.
 export const dynamicParams = false;
@@ -28,5 +29,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
-  return <CaseStudy project={project} index={getProjectIndex(slug)} />;
+  const index = getProjectIndex(slug);
+  if (slug === "community-servers") return <CommunityServersCase project={project} index={index} />;
+  return <CaseStudy project={project} index={index} />;
 }
