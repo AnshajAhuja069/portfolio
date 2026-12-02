@@ -4,11 +4,23 @@
 }
 
 .inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: clamp(40px, 7svh, 88px);
   padding-top: clamp(96px, 18svh, 220px);
   padding-bottom: clamp(64px, 12svh, 140px);
+}
+
+.contactPet {
+  position: absolute;
+  top: calc(clamp(96px, 18svh, 220px) - 64px);
+  left: var(--gutter);
+}
+
+.contact:has(:global([data-critter="pigeon"][data-awake])) .email {
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 4px;
 }
 
 .headRow {

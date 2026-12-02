@@ -5,6 +5,7 @@ import { profile } from "@/content/profile";
 import { TalkingMascot } from "@/components/guide/TalkingMascot";
 import { guide } from "@/content/guide";
 import { RoleCycler } from "./RoleCycler";
+import { SectionCritter } from "@/components/critters/SectionCritter";
 import { gsap, useGSAP, ScrollTrigger, MQ } from "@/lib/gsap";
 import styles from "./Hero.module.css";
 
@@ -205,7 +206,10 @@ function HeroLayer({ variant }: { variant: "base" | "overlay" }) {
         </Heading>
 
         <div className={styles.foot}>
-          <p className={styles.intro}>{hero.intro}</p>
+          <div className={styles.introWrap}>
+            {isBase && <SectionCritter animal="cat" className={styles.introPet} />}
+            <p className={styles.intro}>{hero.intro}</p>
+          </div>
           {isBase ? (
             <a href="#work" className={styles.cue} data-magnetic>
               {hero.cue}

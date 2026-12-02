@@ -1,0 +1,145 @@
+.perch {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 96px;
+  height: 52px;
+  font: 500 12px / 1.4 var(--font-mono);
+  letter-spacing: 0;
+}
+
+.habitat {
+  position: absolute;
+  inset: 0;
+  width: 96px;
+  height: 48px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.ground {
+  opacity: 0.5;
+}
+
+.ice {
+  fill: var(--paper);
+}
+
+.animal {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: end center;
+  width: 48px;
+  height: 48px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sprite {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 2px 0 rgb(23 23 23 / 0.1));
+}
+
+.sprite svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.hello { visibility: hidden; }
+
+.perch:is(:hover, :focus-within, [data-awake]) .rest { visibility: hidden; }
+.perch:is(:hover, :focus-within, [data-awake]) .hello { visibility: visible; }
+.perch:is(:hover, :focus-within, [data-awake]) .habitat { opacity: 0.65; }
+
+.animal:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 4px;
+}
+
+.caption {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  width: max-content;
+  max-width: min(230px, calc(100vw - 2 * var(--gutter)));
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.perch[data-align="end"] .caption { left: auto; right: 0; }
+.perch[data-critter="penguin"] .caption {
+  left: auto;
+  right: calc(100% + 8px);
+  bottom: 6px;
+  max-width: min(200px, calc(100vw - 96px - 2 * var(--gutter) - 8px));
+}
+.perch:is(:hover, :focus-within, [data-awake]) .caption { visibility: visible; }
+
+.spark {
+  position: absolute;
+  right: -1px;
+  top: 0;
+  opacity: 0;
+  font: 500 16px / 1 var(--font-mono);
+}
+
+.perch[data-awake] .spark { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .habitat { transition: opacity 180ms ease-out; }
+  .sprite { transition: translate 180ms ease-out; }
+  .perch:is(:hover, :focus-within) .sprite { translate: 0 -2px; }
+  .perch[data-awake] .sprite { animation: hello 600ms ease-out; }
+  .perch[data-critter="frog"][data-awake] .sprite { animation-name: hop; }
+  .perch[data-critter="cat"][data-awake] .sprite,
+  .perch[data-critter="beaver"][data-awake] .sprite { animation-name: nuzzle; }
+  .perch[data-awake] .spark { animation: sparkle 800ms ease-out both; }
+  .perch[data-awake] .letter { animation: deliver 700ms ease-out; }
+}
+
+@keyframes hello {
+  25% { rotate: -10deg; }
+  65% { rotate: 8deg; }
+  100% { rotate: 0deg; }
+}
+@keyframes hop {
+  40% { transform: translateY(-12px); }
+  70% { transform: translateY(0) scale(1.08, 0.92); }
+  100% { transform: none; }
+}
+@keyframes nuzzle {
+  35% { rotate: -8deg; transform: scale(1.04, 0.96); }
+  70% { rotate: 5deg; }
+  100% { rotate: 0deg; transform: none; }
+}
+@keyframes sparkle {
+  0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px) scale(1); }
+}
+@keyframes deliver {
+  40% { transform: translateY(-6px); }
+  100% { transform: none; }
+}

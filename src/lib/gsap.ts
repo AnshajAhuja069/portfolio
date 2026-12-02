@@ -21,9 +21,9 @@ export const MQ = {
   desktop: "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
   mobile: "(max-width: 899.98px) and (prefers-reduced-motion: no-preference)",
   /** Phones in portrait: tall enough to hold the hero in a sticky stage. */
-  mobileTall: "(max-width: 899.98px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)",
-  /** Short screens (landscape phones): no sticky stage. */
-  mobileShort: "(max-width: 899.98px) and (max-height: 559.98px) and (prefers-reduced-motion: no-preference)",
+  mobileTall: "(max-width: 899.98px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
+  /** Short phones and landscape screens: normal flow keeps the introduction and CTA reachable. */
+  mobileShort: "(max-width: 899.98px) and (max-height: 699.98px) and (prefers-reduced-motion: no-preference)",
   reduce: "(prefers-reduced-motion: reduce)",
   finePointer: "(hover: hover) and (pointer: fine)",
 } as const;

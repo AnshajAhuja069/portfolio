@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { SectionCritter } from "@/components/critters/SectionCritter";
 import s from "./ScaleBand.module.css";
 
 /**
@@ -58,12 +59,14 @@ export function ScaleBand() {
   return (
     <section
       ref={root}
+      id="scale"
       className={s.band}
       aria-labelledby="scale-title"
       data-surface="accent"
       data-palette="fixed"
     >
       <div className={`container ${s.inner}`}>
+        <SectionCritter animal="penguin" className={s.scalePet} align="end" />
         <div className={s.copy}>
           <p className={`eyebrow ${s.kicker}`}>Scale, with context</p>
           <h2 id="scale-title" className={`display ${s.title}`} data-pixel>

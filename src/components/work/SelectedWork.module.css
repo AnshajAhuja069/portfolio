@@ -9,6 +9,7 @@
 }
 
 .introInner {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 30ch);
   align-items: end;
@@ -16,6 +17,14 @@
   padding-top: clamp(28px, 6svh, 80px);
   padding-bottom: clamp(28px, 6svh, 72px);
 }
+
+.workPet {
+  position: absolute;
+  top: 8px;
+  right: var(--gutter);
+}
+
+.count { padding-right: 112px; }
 
 .count {
   grid-column: 1 / -1;
@@ -370,12 +379,34 @@
 }
 
 .exploreHead {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 34ch);
   align-items: end;
   gap: 12px 48px;
   padding-top: clamp(40px, 7svh, 88px);
   border-top: 1px solid var(--line-on-dark);
+}
+
+.explorePet {
+  position: absolute;
+  right: 0;
+  top: -44px;
+}
+
+/* The fox briefly traces the existing case-study index. */
+@media (prefers-reduced-motion: no-preference) {
+  .introInner:has(:global([data-critter="fox"][data-awake])) .jumpLink {
+    animation: trail 600ms ease-out;
+    animation-delay: var(--trail-delay, 0ms);
+  }
+  .jump li:nth-child(2) .jumpLink { --trail-delay: 160ms; }
+  .jump li:nth-child(3) .jumpLink { --trail-delay: 320ms; }
+  .jump li:nth-child(4) .jumpLink { --trail-delay: 480ms; }
+}
+
+@keyframes trail {
+  45% { box-shadow: 0 0 0 3px var(--accent-bright); }
 }
 
 .exploreKicker {

@@ -6,7 +6,7 @@ import { useRef, type CSSProperties } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { csShots } from "@/content/community-servers";
 import { ArrowRight } from "@/components/ArrowRight";
-import { Penguin } from "@/components/critters/Penguin";
+import { SectionCritter } from "@/components/critters/SectionCritter";
 import s from "./Anatomy.module.css";
 
 /**
@@ -189,6 +189,7 @@ export function Anatomy() {
             </div>
 
             <div className={s.side}>
+              <SectionCritter animal="owl" className={s.anatomyPet} align="end" />
               <ol className={s.legend} role="list">
                 {LEGEND.map((l) => (
                   <li key={l.n} data-legend={l.n}>
@@ -210,8 +211,6 @@ export function Anatomy() {
           </div>
         </div>
       </div>
-      {/* Stands on the top edge of the scale band below. */}
-      <Penguin />
     </section>
   );
 }

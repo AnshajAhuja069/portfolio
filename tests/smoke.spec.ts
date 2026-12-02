@@ -210,18 +210,65 @@ test.describe("homepage motion sections", () => {
     await expect(h).toHaveText("Let’s connect.");
   });
 
-    test("the pixel penguin answers a keyboard press", async ({ page }) => {
+  test("section animals answer pointer and keyboard interactions", async ({ page }) => {
     await page.goto("/");
-    const penguin = page.getByRole("button", { name: /Pixel penguin/ });
-    await penguin.scrollIntoViewIfNeeded();
-    await penguin.focus();
-    await page.keyboard.press("Enter");
-    await expect(page.getByRole("status").filter({ hasText: /Noot/ })).toBeVisible();
+    for (const [animal, note] of [
+      ["cat", "Curiosity starts here."],
+      ["fox", "Follow the work."],
+      ["frog", "Small leaps. New worlds."],
+      ["owl", "Look beneath the surface."],
+      ["penguin", "Bigger picture. Shared effort."],
+      ["beaver", "Think. Make. Refine."],
+      ["pigeon", "Every collaboration starts with hello."],
+    ]) {
+      const pet = page.locator(`[data-critter='${animal}']`);
+      const button = pet.getByRole("button");
+      await button.scrollIntoViewIfNeeded();
+      if (animal === "penguin") {
+        await button.focus();
+        await page.keyboard.press("Enter");
+      } else {
+        await button.click();
+      }
+      await expect(pet.getByRole("status")).toHaveText(note);
+    }
   });
 
-  test("critters live on the homepage only", async ({ page }) => {
+  test("pixel animals belong to different homepage sections", async ({ page }) => {
+    await page.goto("/");
+    const animals = page.getByRole("button", { name: /Say hello to the pixel/ });
+    await expect(animals).toHaveCount(7);
+    const hero = page.locator("[aria-labelledby='hero-title']");
+    await expect(hero.getByRole("button", { name: /Say hello to the pixel/ })).toHaveCount(1);
+    await expect(hero.locator("h1 button")).toHaveCount(0);
+    for (const [animal, section] of [["fox", "work"], ["frog", "explore"], ["owl", "anatomy"], ["penguin", "scale"], ["beaver", "approach"], ["pigeon", "contact"]]) {
+      expect(await page.locator(`[data-critter='${animal}']`).evaluate((el) => el.closest("section")?.id)).toBe(section);
+    }
+    await page.getByRole("link", { name: "See the work", exact: true }).click();
+    await expect(page.locator("#work-title")).toBeInViewport();
+    await expect(hero.getByRole("button", { name: /pixel cat/ })).not.toBeInViewport();
     await page.goto("/work/community-servers");
-    await expect(page.getByRole("button", { name: /Pixel penguin/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Say hello to the pixel/ })).toHaveCount(0);
+  });
+
+  test("section companions illuminate the content they explain", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /pixel owl/ }).click();
+    await expect.poll(() => page.locator("#anatomy [data-layer]").first().evaluate((el) => getComputedStyle(el, "::before").animationName)).toContain("inspect-layer");
+    await page.getByRole("button", { name: /pixel beaver/ }).click();
+    await expect(page.locator("[data-pillar]").first()).toHaveCSS("animation-name", /build-loop/);
+    await page.getByRole("button", { name: /pixel pigeon/ }).click();
+    await expect(page.locator("#contact a[href^='mailto:']")).toHaveCSS("text-decoration-thickness", "4px");
+  });
+
+  test("the hero work link stays reachable on short phones and tablets", async ({ page }) => {
+    for (const [width, height] of [[320, 568], [1024, 768]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const link = page.getByRole("link", { name: "See the work", exact: true });
+      await link.scrollIntoViewIfNeeded();
+      await expect(link).toBeInViewport();
+    }
   });
 
     test("the scale band shows final numbers with their note", async ({ page }) => {
@@ -248,6 +295,17 @@ test.describe("homepage motion sections", () => {
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
+
+  test("section animals still respond without animation", async ({ page }) => {
+    await page.goto("/");
+    for (const animal of ["cat", "owl", "beaver"]) {
+      const pet = page.locator(`[data-critter='${animal}']`);
+      await pet.getByRole("button").click();
+      await expect(pet.getByRole("status")).not.toBeEmpty();
+      expect(await pet.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+    }
+    expect(await page.locator("[data-pillar]").first().evaluate((el) => el.getAnimations().length)).toBe(0);
+  });
 
   test("content is static and fully visible", async ({ page }) => {
     await page.goto("/");

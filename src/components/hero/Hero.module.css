@@ -139,6 +139,24 @@
   text-wrap: pretty;
 }
 
+.introWrap {
+  position: relative;
+  padding-top: 56px;
+}
+
+.introPet {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* On tablets the introduction follows the headline. Its existing gap has
+   room for the cat without making the fixed-height stage taller. */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .introWrap { padding-top: 0; }
+  .introPet { top: -56px; }
+}
+
 .overlay .intro {
   color: var(--ink);
 }
@@ -236,7 +254,7 @@
 
 /* Tall phones: the same sticky choreography as desktop over a shorter track,
    so the colour field fills while the hero is held in view. */
-@media (max-width: 899.98px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 899.98px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   /* The stage covers the large viewport (Safari's toolbar collapsed) so no
      strip of the section behind shows through mid-scroll, while the content
      is laid out in the small viewport so nothing hides under the toolbar.

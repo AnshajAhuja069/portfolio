@@ -18,6 +18,28 @@
   gap: 16px;
 }
 
+.approachPet {
+  position: absolute;
+  top: -56px;
+  right: 0;
+}
+
+.build { position: relative; }
+
+/* A brief circuit through the three disciplines, only when the builder is pressed. */
+@media (prefers-reduced-motion: no-preference) {
+  .approach:has(:global([data-critter="beaver"][data-awake])) .pillar {
+    animation: build-loop 850ms ease-out;
+    animation-delay: var(--build-delay, 0ms);
+  }
+  .pillar:nth-child(2) { --build-delay: 240ms; }
+  .pillar:nth-child(3) { --build-delay: 480ms; }
+}
+
+@keyframes build-loop {
+  40% { border-color: var(--accent-text); box-shadow: 0 -3px 0 var(--accent-text); }
+}
+
 .title {
   max-width: 14ch;
   font-size: var(--step-4);

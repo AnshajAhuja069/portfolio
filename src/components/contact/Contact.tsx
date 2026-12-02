@@ -7,6 +7,7 @@ import { TalkingMascot } from "@/components/guide/TalkingMascot";
 import { guide } from "@/content/guide";
 import { gsap, useGSAP, SplitText } from "@/lib/gsap";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { SectionCritter } from "@/components/critters/SectionCritter";
 import s from "./Contact.module.css";
 
 export function Contact() {
@@ -61,6 +62,7 @@ export function Contact() {
   return (
     <section ref={root} id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="paper">
       <div className={`container ${s.inner}`}>
+        <SectionCritter animal="pigeon" className={s.contactPet} />
         <div className={s.headRow}>
           <h2 id="contact-title" className={`display ${s.heading}`} data-split data-pixel>
             {contact.heading}

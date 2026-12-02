@@ -73,6 +73,36 @@
   max-width: 760px;
 }
 
+.anatomyPet {
+  position: absolute;
+  top: -56px;
+  right: 0;
+}
+
+/* Inspection follows the same numbered layers as the diagram and legend. */
+@media (prefers-reduced-motion: no-preference) {
+  .anatomy:has(:global([data-critter="owl"][data-awake])) .layer::before {
+    animation: inspect-layer 650ms ease-out;
+    animation-delay: var(--inspect-delay, 0ms);
+  }
+  .anatomy:has(:global([data-critter="owl"][data-awake])) .legend li {
+    animation: inspect-note 650ms ease-out;
+    animation-delay: var(--inspect-delay, 0ms);
+  }
+  .layer:nth-child(3)::before, .legend li:nth-child(2) { --inspect-delay: 140ms; }
+  .layer:nth-child(4)::before, .legend li:nth-child(3) { --inspect-delay: 280ms; }
+  .layer:nth-child(5)::before, .legend li:nth-child(4) { --inspect-delay: 420ms; }
+  .layer:nth-child(6)::before, .legend li:nth-child(5) { --inspect-delay: 560ms; }
+  .layer:nth-child(7)::before, .legend li:nth-child(6) { --inspect-delay: 700ms; }
+}
+
+@keyframes inspect-layer {
+  45% { box-shadow: inset 0 0 0 3px var(--accent-bright), 0 0 24px rgb(63 208 214 / 0.3); }
+}
+@keyframes inspect-note {
+  45% { background-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+}
+
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -210,6 +240,7 @@
 
 /* ---------- Legend ---------- */
 .side {
+  position: relative;
   display: grid;
   gap: var(--s-5);
   align-content: center;

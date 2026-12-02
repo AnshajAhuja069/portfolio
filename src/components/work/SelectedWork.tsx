@@ -6,6 +6,7 @@ import { Cover } from "./Cover";
 import { DepthField, type ContourSpec } from "@/components/decor/DepthField";
 import { WorkMotion } from "./WorkMotion";
 import { ArrowRight } from "@/components/ArrowRight";
+import { SectionCritter } from "@/components/critters/SectionCritter";
 import s from "./SelectedWork.module.css";
 
 /** Background depth layer: a bathymetric depth map (no spinning crystals). */
@@ -24,6 +25,7 @@ export function SelectedWork() {
       <WorkMotion>
         <header className={s.intro} data-surface="accent">
           <div className={`container ${s.introInner}`}>
+            <SectionCritter animal="fox" className={s.workPet} align="end" />
             <p className={`eyebrow ${s.count}`}>
               ({String(count).padStart(2, "0")}) Case studies
             </p>
@@ -74,6 +76,7 @@ function Explore({ projects }: { projects: Project[] }) {
   return (
     <section id="explore" className={`container ${s.explore}`} aria-labelledby="explore-title">
       <div className={s.exploreHead}>
+        <SectionCritter animal="frog" className={s.explorePet} align="end" />
         <p className={`eyebrow ${s.exploreKicker}`}>
           <span className={s.exploreDot} aria-hidden="true" />
           Explore more

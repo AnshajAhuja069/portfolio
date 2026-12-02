@@ -45,7 +45,7 @@ export function PixelSprite({
 export const PENGUIN = {
   palette: { k: "#16202e", w: "#f5f2eb", e: "#0a0d13", y: "#f2c14e", t: "#3fd0d6" },
   // Standing, facing right. 't' is a teal scarf (the brand colour).
-  stand: [
+  rest: [
     "....kkkk....",
     "...kkkkkk...",
     "..kkkkwekk..",
@@ -61,7 +61,7 @@ export const PENGUIN = {
     "..yyy..yyy..",
   ],
   // One flipper raised (hover wave).
-  wave: [
+  hello: [
     "....kkkk....",
     "...kkkkkk...",
     "..kkkkwekk..",
@@ -76,47 +76,148 @@ export const PENGUIN = {
     "...kkkkkk...",
     "..yyy..yyy..",
   ],
-  // Belly slide.
-  slide: [
-    "..............",
-    "..............",
-    "..............",
-    "..............",
-    "..............",
-    "..............",
-    "........kkkk..",
-    "..kkkkkkkwekk.",
-    "yykkwwwwwwwwyy",
-    "y.kwwwwwwwwk.y",
-    "..kkkkwwwwkt..",
-    "....kkkkkkkt..",
-    "..............",
+};
+
+export const CAT = {
+  palette: { o: "#bb7954", s: "#dba67a", c: "#f3dcc0", e: "#262331", p: "#cc8d89" },
+  rest: [
+    "................",
+    "..oo.....oo.....",
+    "..oso...oso.....",
+    "..osso.ossso....",
+    "..osssssssso....",
+    "..ssecsscess....",
+    "..sssspsssss....",
+    "...sscccsss.....",
+    "....osssso......",
+    "....osccsso..o..",
+    "....osccsso..so.",
+    "...oosccssoo.so.",
+    "...ossccssso.so.",
+    "...osssssssosso.",
+    "...occosccooso..",
+    "................",
+  ],
+  hello: [
+    "................",
+    "..oo.....oo.....",
+    "..oso...oso.....",
+    "..osso.ossso....",
+    "..osssssssso....",
+    "..seessseess....",
+    "..sssspsssss....",
+    "...sscccsss.....",
+    "....osssso......",
+    "....osccsso.....",
+    "....osccsso...o.",
+    "...oosccssoo.oso",
+    "...ossccssso.sso",
+    "...osssssssosso.",
+    "...occosccooso..",
+    "................",
   ],
 };
 
-export const BIRD = {
-  palette: { b: "#0e93a6", w: "#0b7383", l: "#d8ecff", e: "#0a0d13", k: "#f2c14e" },
-  up: [
-    "....ww........",
-    "...www........",
-    "..www....bbb..",
-    ".bbbbbbbbbebk.",
-    "bbllllllbbbbkk",
-    ".bllllllbbb...",
-    "..bbbbbbb.....",
+export const FROG = {
+  palette: { g: "#5e9990", l: "#8cb6a0", d: "#39776f", w: "#f5f2eb", e: "#182e31", p: "#d2a29c" },
+  rest: [
+    "................",
+    "................",
+    "...ggg....ggg...",
+    "..gwwwg..gwwwg..",
+    "..gwewg..gwewg..",
+    "..gglggggllggg..",
+    ".gllllllllllllg.",
+    ".glplleellepllg.",
+    "..gllllllllllg..",
+    "...ggllllllgg...",
+    "..gggllllllggg..",
+    ".glggllllllgglg.",
+    ".gldggllllggdlg.",
+    ".dddggggggggddd.",
+    "................",
+    "................",
   ],
-  down: [
-    "..............",
-    "..............",
-    ".........bbb..",
-    ".bbbbbbbbbebk.",
-    "bbllwwwwbbbbkk",
-    ".blwwwwwbbb...",
-    "..bwwwbbb.....",
+  hello: [
+    "................",
+    "................",
+    "...ggg....ggg...",
+    "..gwwwg..gwwwg..",
+    "..gwewg..gwewg..",
+    "..gglggggllggg..",
+    ".gllllllllllllg.",
+    ".glplllllllpllg.",
+    "..gllleeeelllg..",
+    "...ggllllllgg...",
+    "..gggllllllggg..",
+    ".glggllllllgglg.",
+    ".gldggllllggdlg.",
+    ".dddggggggggddd.",
+    "................",
+    "................",
   ],
 };
 
-export const HEART = {
-  palette: { r: "#3fd0d6" },
-  rows: [".r.r.", "rrrrr", "rrrrr", ".rrr.", "..r.."],
+export const FOX = {
+  palette: { o: "#c47749", l: "#e8a76f", w: "#f3dfbd", k: "#302a31" },
+  rest: [
+    "................", "...o.....o......", "...oo...oo......", "...oko.okoo.....",
+    "...olllollo.....", "...olklkllo.....", "....owwwwowo....", ".....owkwo..oo..",
+    ".....olllo.olo..", ".....olllo.olo..", "....oollloollo..", "....ollwloollo..",
+    "....ollwloowwo..", "....oolllowwo...", "....kk..kk......", "................",
+  ],
+  hello: [
+    "................", "...o.....o......", "...oo...oo......", "...oko.okoo.....",
+    "...olllollo.....", "...olklkllo.....", "....owwwwowo....", ".....owkwo......",
+    ".....olllo...oo.", ".....olllo..olo.", "....oollloollo..", "....ollwloollo..",
+    "....ollwloowwo..", "....oolllowwo...", "....kk..kk......", "................",
+  ],
+};
+
+export const OWL = {
+  palette: { b: "#8b7368", l: "#bca18a", w: "#ede1c7", k: "#252a34", y: "#d9aa63" },
+  rest: [
+    "................", "...bb......bb...", "...blbbbbbblb...", "...bllllllllb...",
+    "..bwwwllwwwlb...", "..bwkwllwkwlb...", "..bwwwyywwwlb...", "...bllyylllb....",
+    "..bbllllllbbb...", "..blblwwlblblb..", "..blblwwlblblb..", "...bblwwllbb....",
+    "....blllllb.....", ".....bbbbb......", ".....y...y......", "................",
+  ],
+  hello: [
+    "................", "...bb......bb...", "...blbbbbbblb...", "...bllllllllb...",
+    "..bwwwllwwwlb...", "..bkkkllkkklb...", "..bwwwyywwwlb...", "...bllyylllb....",
+    "..bbllllllbbb...", ".bblblwwlblblbb.", "..blblwwlblblb..", "...bblwwllbb....",
+    "....blllllb.....", ".....bbbbb......", ".....y...y......", "................",
+  ],
+};
+
+export const BEAVER = {
+  palette: { b: "#8c6755", l: "#b58e6d", d: "#624b43", w: "#f3e8d5", k: "#292a2c", p: "#cd9d84" },
+  rest: [
+    "................", "....bb...bb.....", "...bllbbbllb....", "...blllllllb....",
+    "...blkllkllb....", "...bllkklllb....", "....blppllb.....", "....blwwllb.....",
+    ".....blllb......", "....blllllb.....", "...bblwllbb.dd..", "...bllwlllbdddd.",
+    "...bllwlllbdddd.", "....bllllbbddd..", "....dd..dd......", "................",
+  ],
+  hello: [
+    "................", "....bb...bb.....", "...bllbbbllb....", "...blllllllb....",
+    "...blkllkllb....", "...bllkklllb....", "....blppllb.....", "....blwwllb.....",
+    ".....blllb......", "..b.blllllb.....", "..bbblwllbb.dd..", "...bllwlllbdddd.",
+    "...bllwlllbdddd.", "....bllllbbddd..", "....dd..dd......", "................",
+  ],
+};
+
+export const PIGEON = {
+  palette: { b: "#697f99", l: "#aebdcc", t: "#639a96", k: "#242c37", y: "#cf9b66", p: "#b77c78" },
+  rest: [
+    "................", "........bbb.....", ".......blllb....", ".......blklbyy..",
+    ".......blllb....", ".......bttb.....", ".....bbbttb.....", "...bblllllb.....",
+    "..bllbbblllb....", ".bllbbbblllb....", ".bbbbbbllllb....", "...bblllllb.....",
+    ".....bbbbb......", "......p.p.......", ".....pp.pp......", "................",
+  ],
+  hello: [
+    "................", "........bbb.....", ".......blllb....", ".......blklbyy..",
+    "..bb...blllb....", "..blb..bttb.....", "..bllbbbttb.....", "...bblllllb.....",
+    "..bllllllllb....", ".blllllllllb....", ".bbbbbbllllb....", "...bblllllb.....",
+    ".....bbbbb......", "......p.p.......", ".....pp.pp......", "................",
+  ],
 };

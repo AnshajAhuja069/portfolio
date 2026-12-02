@@ -7,6 +7,7 @@ import { resume } from "@/content/resume";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { lineReveal } from "@/lib/lineReveal";
 import { ArrowRight } from "@/components/ArrowRight";
+import { SectionCritter } from "@/components/critters/SectionCritter";
 import s from "./Approach.module.css";
 
 /** Most recent roles first; the full journey lives on /resume. */
@@ -68,17 +69,20 @@ export function Approach() {
           </h2>
         </header>
 
-        <ol className={s.pillars} role="list" data-pillars>
-          {approach.pillars.map((p, i) => (
-            <li key={p.title} className={s.pillar} data-pillar>
-              <span className={s.num} aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className={s.pillarTitle}>{p.title}</h3>
-              <p className={s.body}>{p.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className={s.build}>
+          <SectionCritter animal="beaver" className={s.approachPet} align="end" />
+          <ol className={s.pillars} role="list" data-pillars>
+            {approach.pillars.map((p, i) => (
+              <li key={p.title} className={s.pillar} data-pillar>
+                <span className={s.num} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className={s.pillarTitle}>{p.title}</h3>
+                <p className={s.body}>{p.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <p className={s.data}>{approach.data}</p>
 
