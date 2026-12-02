@@ -6,6 +6,8 @@ import { RouteFocus } from "@/components/layout/RouteFocus";
 import { Magnetic } from "@/components/layout/Magnetic";
 import { Guide } from "@/components/guide/Guide";
 import { EasterEggs } from "@/components/easter/EasterEggs";
+import { SmoothCursor } from "@/components/cursor/SmoothCursor";
+import { PixelHeadings } from "@/components/pixel/PixelHeadings";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
@@ -97,6 +99,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* After the footer so the skip link and nav keep their tab order. */}
         <Guide />
         <EasterEggs />
+        <PixelHeadings />
+        <SmoothCursor />
       </body>
     </html>
   );

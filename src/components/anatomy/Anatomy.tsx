@@ -139,7 +139,7 @@ export function Anatomy() {
                 <span className={s.dot} aria-hidden="true" />
                 Inside the work · Community Servers
               </p>
-              <h2 id="anatomy-title" className={`display ${s.title}`}>
+              <h2 id="anatomy-title" className={`display ${s.title}`} data-pixel>
                 A community, taken apart.
               </h2>
               <p className={s.lead}>

@@ -62,7 +62,7 @@ export function Contact() {
     <section ref={root} id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="paper">
       <div className={`container ${s.inner}`}>
         <div className={s.headRow}>
-          <h2 id="contact-title" className={`display ${s.heading}`} data-split>
+          <h2 id="contact-title" className={`display ${s.heading}`} data-split data-pixel>
             {contact.heading}
           </h2>
           <div className={s.mascot} data-contact-mascot data-guide-away>

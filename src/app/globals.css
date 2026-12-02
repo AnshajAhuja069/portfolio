@@ -251,3 +251,43 @@ main:focus {
   color: var(--ink-2);
   white-space: nowrap;
 }
+
+/* ---------- Smooth cursor (fine pointers, motion allowed) ----------
+   SmoothCursor adds .has-smooth-cursor; the system cursor comes back for
+   text entry and inside dialogs (which render above the custom cursor). */
+html.has-smooth-cursor,
+html.has-smooth-cursor * {
+  cursor: none !important;
+}
+
+html.has-smooth-cursor :is(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+html.has-smooth-cursor dialog[open],
+html.has-smooth-cursor dialog[open] * {
+  cursor: auto !important;
+}
+
+/* ---------- Pixel resolve (PixelHeadings) ----------
+   Coarse → medium → fine blocks → crisp, in quick discrete steps. */
+@media (prefers-reduced-motion: no-preference) {
+  .px-play {
+    animation: px-resolve 560ms steps(1, end) both;
+  }
+}
+
+@keyframes px-resolve {
+  0% {
+    filter: url(#px-14);
+  }
+  30% {
+    filter: url(#px-8);
+  }
+  60% {
+    filter: url(#px-4);
+  }
+  100% {
+    filter: none;
+  }
+}

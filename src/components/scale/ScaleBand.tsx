@@ -66,7 +66,7 @@ export function ScaleBand() {
       <div className={`container ${s.inner}`}>
         <div className={s.copy}>
           <p className={`eyebrow ${s.kicker}`}>Scale, with context</p>
-          <h2 id="scale-title" className={`display ${s.title}`}>
+          <h2 id="scale-title" className={`display ${s.title}`} data-pixel>
             The platform we built kept growing.
           </h2>
           <p className={s.note} data-note>

@@ -33,7 +33,7 @@ export function SelectedWork() {
             <p className={`eyebrow ${s.count}`}>
               ({String(count).padStart(2, "0")}) Case studies
             </p>
-            <h2 id="work-title" className={`display ${s.title}`} data-drift data-split>
+            <h2 id="work-title" className={`display ${s.title}`} data-drift data-split data-pixel>
               {profile.work.title}
             </h2>
             <p className={s.lead}>{profile.work.intro}</p>
@@ -84,7 +84,7 @@ function Explore({ projects }: { projects: Project[] }) {
           <span className={s.exploreDot} aria-hidden="true" />
           Explore more
         </p>
-        <h2 id="explore-title" className={`display ${s.exploreTitle}`} data-split>
+        <h2 id="explore-title" className={`display ${s.exploreTitle}`} data-split data-pixel>
           Beyond product work
         </h2>
         <p className={s.exploreLead}>

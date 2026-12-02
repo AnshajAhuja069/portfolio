@@ -63,7 +63,7 @@ export function Approach() {
       <div className={`container ${s.inner}`}>
         <header className={s.head}>
           <p className="eyebrow">{approach.eyebrow}</p>
-          <h2 id="approach-title" className={`display ${s.title}`} data-split>
+          <h2 id="approach-title" className={`display ${s.title}`} data-split data-pixel>
             {approach.title}
           </h2>
         </header>

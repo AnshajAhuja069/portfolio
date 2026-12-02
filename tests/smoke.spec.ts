@@ -198,6 +198,18 @@ test.describe("homepage motion sections", () => {
     }
   });
 
+    test("custom cursor and pixel-resolve headings (desktop)", async ({ page, isMobile }) => {
+    test.skip(isMobile, "fine-pointer effects");
+    await page.goto("/");
+    await page.mouse.move(400, 300);
+    await expect(page.locator("html")).toHaveClass(/has-smooth-cursor/);
+    const h = page.locator("#contact-title");
+    await h.scrollIntoViewIfNeeded();
+    await expect(h).toHaveClass(/px-play/);
+    // The heading text itself never changes.
+    await expect(h).toHaveText("Let’s connect.");
+  });
+
     test("the scale band shows final numbers with their note", async ({ page }) => {
     await page.goto("/");
     const band = page.locator("[aria-labelledby='scale-title']");
