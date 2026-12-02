@@ -2,17 +2,12 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 import { resume, type JourneyStop } from "@/content/resume";
 import { Mascot } from "@/components/mascot/Mascot";
-import { DepthField, type ContourSpec, type CrystalSpec } from "@/components/decor/DepthField";
+import { DepthField, type ContourSpec } from "@/components/decor/DepthField";
 import { ArrowRight } from "@/components/ArrowRight";
 import { ResumeMotion } from "./ResumeMotion";
 import s from "./Resume.module.css";
 
-/** Background: a topographic map for the journey, plus a few crystals. */
-const JOURNEY_CRYSTALS: CrystalSpec[] = [
-  { x: 2, y: 12, size: 80, depth: 0.8 },
-  { x: 98, y: 46, size: 108, depth: 0.9, hideOnMobile: true },
-  { x: 2, y: 80, size: 58, depth: 0.4 },
-];
+/** Background: a topographic map for the journey. */
 const JOURNEY_CONTOURS: ContourSpec[] = [
   { x: 96, y: 16, size: 640, rings: 11, seed: 2.2, labels: ["2021", "2024", "2025"] },
   { x: 4, y: 66, size: 540, rings: 9, seed: 5.4, hideOnMobile: true },
@@ -40,7 +35,7 @@ export function ResumePage() {
 
       {/* ---------- Journey map ---------- */}
       <section className={s.journey} aria-labelledby="journey-title" data-palette="fixed">
-        <DepthField crystals={JOURNEY_CRYSTALS} contours={JOURNEY_CONTOURS} />
+        <DepthField contours={JOURNEY_CONTOURS} />
         <div className={`container ${s.journeyInner}`}>
           <div className={s.journeyHead}>
             <h2 id="journey-title" className={`display ${s.journeyTitle}`} data-split>

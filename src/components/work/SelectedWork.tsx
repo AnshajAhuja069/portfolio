@@ -3,18 +3,12 @@ import type { CSSProperties } from "react";
 import { profile } from "@/content/profile";
 import { exploreProjects, publishedProjects, type Project } from "@/content/projects";
 import { Cover } from "./Cover";
-import { DepthField, type ContourSpec, type CrystalSpec } from "@/components/decor/DepthField";
+import { DepthField, type ContourSpec } from "@/components/decor/DepthField";
 import { WorkMotion } from "./WorkMotion";
 import { ArrowRight } from "@/components/ArrowRight";
 import s from "./SelectedWork.module.css";
 
-/** Background depth layer: iceberg crystals + a bathymetric depth map. */
-const GALLERY_CRYSTALS: CrystalSpec[] = [
-  { x: 1.5, y: 9, size: 88, depth: 0.8 },
-  { x: 98.5, y: 30, size: 58, depth: 0.35 },
-  { x: 1.5, y: 58, size: 68, depth: 0.5, hideOnMobile: true },
-  { x: 98.5, y: 84, size: 104, depth: 0.9 },
-];
+/** Background depth layer: a bathymetric depth map (no spinning crystals). */
 const GALLERY_CONTOURS: ContourSpec[] = [
   { x: 100, y: 40, size: 760, rings: 12, seed: 1.3, labels: ["−10 m", "−40 m", "−90 m"] },
   { x: 0, y: 62, size: 560, rings: 10, seed: 4.1, labels: ["−20 m", "−60 m"], hideOnMobile: true },
@@ -60,7 +54,7 @@ export function SelectedWork() {
         </div>
 
         <div className={s.gallery}>
-          <DepthField crystals={GALLERY_CRYSTALS} contours={GALLERY_CONTOURS} />
+          <DepthField contours={GALLERY_CONTOURS} />
           <ol className={`container ${s.list}`} role="list">
             {publishedProjects.map((project, i) => (
               <li key={project.slug} className={s.deckItem} data-deck-card style={{ "--i": i } as CSSProperties}>

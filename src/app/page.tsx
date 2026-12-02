@@ -4,6 +4,7 @@ import { Anatomy } from "@/components/anatomy/Anatomy";
 import { ScaleBand } from "@/components/scale/ScaleBand";
 import { Approach } from "@/components/about/Approach";
 import { Contact } from "@/components/contact/Contact";
+import { Bird } from "@/components/critters/Bird";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       <ScaleBand />
       <Approach />
       <Contact />
+      <Bird />
     </>
   );
 }

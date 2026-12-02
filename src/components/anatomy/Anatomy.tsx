@@ -6,6 +6,7 @@ import { useRef, type CSSProperties } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { csShots } from "@/content/community-servers";
 import { ArrowRight } from "@/components/ArrowRight";
+import { Penguin } from "@/components/critters/Penguin";
 import s from "./Anatomy.module.css";
 
 /**
@@ -209,6 +210,8 @@ export function Anatomy() {
           </div>
         </div>
       </div>
+      {/* Stands on the top edge of the scale band below. */}
+      <Penguin />
     </section>
   );
 }

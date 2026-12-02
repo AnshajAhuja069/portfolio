@@ -210,6 +210,20 @@ test.describe("homepage motion sections", () => {
     await expect(h).toHaveText("Let’s connect.");
   });
 
+    test("the pixel penguin answers a keyboard press", async ({ page }) => {
+    await page.goto("/");
+    const penguin = page.getByRole("button", { name: /Pixel penguin/ });
+    await penguin.scrollIntoViewIfNeeded();
+    await penguin.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("status").filter({ hasText: /Noot/ })).toBeVisible();
+  });
+
+  test("critters live on the homepage only", async ({ page }) => {
+    await page.goto("/work/community-servers");
+    await expect(page.getByRole("button", { name: /Pixel penguin/ })).toHaveCount(0);
+  });
+
     test("the scale band shows final numbers with their note", async ({ page }) => {
     await page.goto("/");
     const band = page.locator("[aria-labelledby='scale-title']");
